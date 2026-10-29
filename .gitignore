@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+
+# Raw trajectories and logs
+actual_v1/
+actual_*/
+!src/v7_d57_wall_ablation_device_v2/actual_diagnostic_v1/
+analysis_actual_v1/
+self_image_actual_v1/
+*_prepared_v1/
+network_0*/
+*.bin
+# Sample frames for the pair histograms
+!ion_gr/data/state_OP_NA.bin
+!ion_gr/data/window_OP_NA.bin
+*.dcd
+*.xtc
+*.lock
+
+# Compiled g(r) programs and Slurm output
+ion_gr/gr0
+ion_gr/gr
+*.exe
+*.o
+*.obj
+gr.out
+
+# Plotting cache and OS files
+.matplotlib/
+Thumbs.db
+.DS_Store
