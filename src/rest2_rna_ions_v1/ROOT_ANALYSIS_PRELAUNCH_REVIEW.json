@@ -1,0 +1,27 @@
+{
+  "status": "ROOT_REVIEWED_PREPARED_COMPLETE_COHORT_ANALYSIS_NO_NEW_EXECUTION",
+  "created_utc": "2026-11-17T00:40:02.051364+00:00",
+  "manifest": "src/rest2_rna_ions_v1/analysis_frozen_manifest.json",
+  "manifest_sha256": "08e12e391d458cc826083ce014d95911ee8817be9ff6a897291b86ebe9b96c02",
+  "exact_files_rehashed": 50,
+  "mismatches": [],
+  "current_fixture_report": "src/rest2_rna_ions_v1/analysis_fixture_checks_v3.json",
+  "current_fixture_report_sha256": "cdf56eb715e58a396619e9ac865282f246295e7b93172db0d5cb5ce737a8d0f3",
+  "fixture_checks_passed": 23,
+  "root_read_plan": "src/rest2_rna_ions_v1/ANALYSIS_PLAN.txt",
+  "root_read_plan_sha256": "c1edf03895391e2fe91cb21a84864baa5c9681d681a1e53671d7b0b11a7b6576",
+  "planarity_addendum": "src/rest2_rna_ions_v1/BASE_PLANARITY_ADDENDUM.txt",
+  "planarity_addendum_sha256": "403660456cdb123858fd9ab93507599dbfb9312559d48149fab9a2f271c12a82",
+  "independent_review": "strategy_challenge independently reviewed complete package and verified all50 hashes; root reviewed updated plan, fixture content and closure. Tests not repeated.",
+  "key_interpretation": [
+    "Continuous resident trajectories across labels are distinct from reference-label series.",
+    "All lambda1 arrivals retained; no fixed reference dwell threshold.",
+    "All frames and fixed windows retained, independent histories never pooled.",
+    "Direct full14 energies provide beta*(U_k-U1); no old packing formula.",
+    "No odds, ratios or equilibrium confidence intervals.",
+    "All12 base planarity and certified periodic ion geometry included."
+  ],
+  "MD_steps": 0,
+  "Context_calls": 0,
+  "production_allocated": false
+}

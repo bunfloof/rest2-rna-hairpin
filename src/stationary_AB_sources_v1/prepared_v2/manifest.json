@@ -1,0 +1,222 @@
+{
+  "status": "PREPARED_CONTEXT_FREE_COMMON_AB_SOURCES_NOT_INITIALIZED_OR_EQUILIBRATED",
+  "created_utc": "2026-11-16T01:02:02.636886+00:00",
+  "models": {
+    "IDRP": {
+      "system_xml": "src/stationary_AB_sources_v1/prepared_v2/models/IDRP/system.xml",
+      "system_sha256": "b88ca530f78cd1dc88f3f670c450f98d15937de190790ee154f4f6ee725da37c",
+      "source_system": "src/umbrella_native_mixed_continuous_v7/results/branch_04_cell2_Psi_derived/system.xml",
+      "source_system_sha256": "2a32f8cb5f5d0186136a86312c1238eb987de68b1b5864ba83b422af9d97b25e",
+      "common_ensemble_identity_sha256": "ba0a14727693b6376dc4d9abef90d2e2825bfea1e5e6a8abad639bb4047ad6e3",
+      "removed_force_indices": [
+        6,
+        7
+      ],
+      "removed_force_names": [
+        "Zero-inside region B 85c1f95f45771ba4496283ac8eb225faabd5fd4daf2b2f9d894a0e802633a418",
+        "Native Psi d58 and N1-OP2 harmonic umbrellas df752c4a0607477e904d07f528a89bb8d9a7eab609fa40e86135ed9cefb40972"
+      ],
+      "restored_source_serialization_exact": true,
+      "all_other_forces_masses_ordered_constraints_default_box_exact": true,
+      "common_core_force_sha256": "66d24cc91ea280231c44ce6fd1b1976e7b751d5c4626f584ce2b3563c84cc41e",
+      "particles": 5596,
+      "constraints": 5260,
+      "barostat_seed_retained_as_source_metadata_not_new_initialization_choice": 20275221
+    },
+    "chiND_transfer": {
+      "system_xml": "src/stationary_AB_sources_v1/prepared_v2/models/chiND_transfer/system.xml",
+      "system_sha256": "fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952",
+      "source_system": "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/H_D/system.xml",
+      "source_system_sha256": "c271ddc5df5a5426a2c27b68334e2d35c5b89bc4bc1bf27ff92a05c57d603f52",
+      "common_ensemble_identity_sha256": "65a7ff9dfd1a7cbf7308987d4641ab60a65b62634ce20cb5804029d581a2e560",
+      "removed_force_indices": [
+        6,
+        7
+      ],
+      "removed_force_names": [
+        "Zero-inside region B 85c1f95f45771ba4496283ac8eb225faabd5fd4daf2b2f9d894a0e802633a418",
+        "Native Psi d58 and N1-OP2 harmonic umbrellas df752c4a0607477e904d07f528a89bb8d9a7eab609fa40e86135ed9cefb40972"
+      ],
+      "restored_source_serialization_exact": true,
+      "all_other_forces_masses_ordered_constraints_default_box_exact": true,
+      "common_core_force_sha256": "66d24cc91ea280231c44ce6fd1b1976e7b751d5c4626f584ce2b3563c84cc41e",
+      "particles": 5596,
+      "constraints": 5260,
+      "barostat_seed_retained_as_source_metadata_not_new_initialization_choice": 20275221
+    }
+  },
+  "sources": [
+    {
+      "id": "A",
+      "coordinates_archive": "src/stationary_AB_sources_v1/prepared_v2/sources/A/positions.npy",
+      "source_bytes_preserved": true,
+      "box_nm": [
+        [
+          4.482046041724583,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.482046041724583,
+          0.0
+        ],
+        [
+          2.2410230208622917,
+          2.2410230208622917,
+          3.1692851496937764
+        ]
+      ],
+      "source_box_must_override_serialized_System_default_box": true,
+      "original_A": true,
+      "original_B": false,
+      "geometry_nm": {
+        "d57": 0.44070642313096464,
+        "d58": 0.6679717929008016,
+        "stem_10N3_3N1": 0.2806034390380845,
+        "stem_3N6_10O4": 0.2699406231007108,
+        "stem_9N1_4N3": 0.2927005978811796,
+        "stem_4N4_9O6": 0.3123515167243469,
+        "stem_9N2_4O2": 0.26992137744165434,
+        "q_nm": 0.6437463786305908
+      },
+      "DHA_deg": 154.63364845070285,
+      "max_unprojected_constraint_error_nm": 0.004741302354099072,
+      "provenance": "Static native-Psi A input derived from the m1Psi5 initial full bath; HN1 replaces the C10 direction at 0.101 nm. No velocities. Old unconstrained System is provenance only and is not packaged as a common System.",
+      "unequilibrated_source_alternative": true,
+      "no_projection_minimization_or_velocity_generation": true
+    },
+    {
+      "id": "H_D",
+      "coordinates_archive": "src/stationary_AB_sources_v1/prepared_v2/sources/H_D/source_100ps_full.npz",
+      "source_bytes_preserved": true,
+      "box_nm": [
+        [
+          4.303720725129461,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.303720725129461,
+          0.0
+        ],
+        [
+          2.1518603625647303,
+          2.1518603625647303,
+          3.043190109072128
+        ]
+      ],
+      "source_box_must_override_serialized_System_default_box": true,
+      "original_A": false,
+      "original_B": false,
+      "geometry_nm": {
+        "d57": 0.7170539440796292,
+        "d58": 0.9174315114954229,
+        "stem_10N3_3N1": 0.3188524613705483,
+        "stem_3N6_10O4": 0.31407084781330147,
+        "stem_9N1_4N3": 0.29362009767117103,
+        "stem_4N4_9O6": 0.30461077068879494,
+        "stem_9N2_4O2": 0.28291504399064366,
+        "q_nm": 0.3104201220870971
+      },
+      "DHA_deg": 164.98967282870737,
+      "max_unprojected_constraint_error_nm": 4.986884258317836e-08,
+      "provenance": "Exact original V7 cell2 100 ps IDRP-derived source. Existing velocities are preserved solely as provenance; no later velocity use or independent initialization policy is selected. Not equilibrated for the new common-core-only ensemble or chiND model.",
+      "unequilibrated_source_alternative": true,
+      "no_projection_minimization_or_velocity_generation": true
+    },
+    {
+      "id": "H_L",
+      "coordinates_archive": "src/stationary_AB_sources_v1/prepared_v2/sources/H_L/source_100ps_full.npz",
+      "source_bytes_preserved": true,
+      "box_nm": [
+        [
+          4.32258425461149,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.32258425461149,
+          0.0
+        ],
+        [
+          2.161292127305745,
+          2.161292127305745,
+          3.0565286386860313
+        ]
+      ],
+      "source_box_must_override_serialized_System_default_box": true,
+      "original_A": false,
+      "original_B": true,
+      "geometry_nm": {
+        "d57": 0.7744278034532425,
+        "d58": 1.4044490247922454,
+        "stem_10N3_3N1": 0.2833730196178281,
+        "stem_3N6_10O4": 0.2992139780831769,
+        "stem_9N1_4N3": 0.29394911595392864,
+        "stem_4N4_9O6": 0.27532655235511855,
+        "stem_9N2_4O2": 0.3126825442481392,
+        "q_nm": 0.7279284698513677
+      },
+      "DHA_deg": 148.0510610054254,
+      "max_unprojected_constraint_error_nm": 5.377517267590726e-08,
+      "provenance": "Exact original V7 cell2 100 ps IDRP-derived source. Existing velocities are preserved solely as provenance; no later velocity use or independent initialization policy is selected. Not equilibrated for the new common-core-only ensemble or chiND model.",
+      "unequilibrated_source_alternative": true,
+      "no_projection_minimization_or_velocity_generation": true
+    }
+  ],
+  "source_history_common_model_checks": {
+    "IDRP": "H_D/H_L Systems match exactly after removing q/d58 umbrella and original B wall, adding identical common core, and excluding only serialized default box and barostat RNG seed from identity.",
+    "chiND_transfer": "H_D/H_L Systems match exactly after removing q/d58 umbrella and original B wall, adding identical common core, and excluding only serialized default box and barostat RNG seed from identity."
+  },
+  "identity_definition": "SHA256 of OpenMM System XML after removing only PeriodicBoxVectors and MonteCarloBarostat randomSeed attributes for comparison. Includes all masses, virtual sites, ordered constraints, physical forces, bath parameters, common core force, COM and T/P/barostat settings. Raw full System hashes are supplied separately; actual packaged defaults remain unchanged from H_D.",
+  "scope": "No source allocation, model winner, bias grid, duration, random seed policy or MD protocol selected. A/B remain analysis predicates. The common core is a finite 1000 kJ/mol/nm^2 upper wall at 0.4 nm for each of five contacts; no d57/d58 region wall or q/d58 umbrella remains. Coordinate sources have different preparation/history and are not equilibrium samples.",
+  "chiND_qualification": "Our explicit internal canonical-endpoint-charge transfer. Joint charge/chi sensitivity. Not authors exact oligomer topology; not an independently validated force field.",
+  "inputs_sha256": {
+    "src/stationary_AB_sources_v1/prepare.py": "1e1a0f53d67e966ccc4d9349e4c1ed3a1b58744d5be8435c0fa4ddb0b023755d",
+    "src/substate_methods/boundary.py": "828b04b13c83ae51497ff8baa4161e21fbe25516b39f53a9dae8b0ea8049fc06",
+    "src/hairpin_analysis/geometry.py": "586ee602f7a873d648d094860962560c04a4ae74c8a4eee4cd533a40b47aa851",
+    "src/paper_audit/stationary_AB_target_20261116/A_source_inventory.json": "59c36eac27711a9803230cb25b55c12b760a3ed44d819314c6c5dfd92a5af4ae",
+    "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/manifest.json": "2cec4ba29c872fa52faf6be3a681bb41c1e4909c6fb553bcd852d40f451ea174",
+    "src/alchemy_inputs/corrected_impropers/pos5/manifest.json": "f83c53b57a58a3b0cae6adfd9659168e3311481c15739a2cbdca177a6e59394c",
+    "src/dynamics/results/1MP_pos5_corrected_impropers_r0/preparation.json": "956959288694a7a236f1b87121562d27fa1d8e8f0f03858e0232744b5372ebf9",
+    "src/dynamics/results/1MP_pos5_corrected_impropers_r0/solvated_topology.pdb": "34fdf8daed6713943eb549e4196d2b4e084f9340829efe703f56145b123ca8e8",
+    "src/dynamics/results/1MP_pos5_corrected_impropers_r0/solvated_system.xml": "557527051a57e74b767fc07b691eb6c2b4a29a8de6c2ed73136f938dcef114d7",
+    "src/dynamics/results/1MP_pos5_corrected_impropers_r0/initial_positions_nm.npy": "dcb3eeb0a19b01e8f995d85dff098634e97d762c257549cb5b7c20731355b015",
+    "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/H_D/topology.pdb": "558199717fb3b29d74885a7333d9b2941ccdb686c5336f47e53c1c9c08326eb7",
+    "src/alchemy_inputs/corrected_impropers/pos5/A/topology.pdb": "03142a0fe09a99e6b4ba4c4b17eb1d050604d1c30ffec442bff188d92d648b9d",
+    "src/umbrella_native_mixed_continuous_v7/results/branch_04_cell2_Psi_derived/system.xml": "2a32f8cb5f5d0186136a86312c1238eb987de68b1b5864ba83b422af9d97b25e",
+    "src/umbrella_native_mixed_continuous_v7/results/branch_03_cell2_B1_reverse_Psi/system.xml": "10c95df319a204f2bee359d2bc7f8f18488328feac65b78b1b46a18e13605dca",
+    "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/H_D/system.xml": "c271ddc5df5a5426a2c27b68334e2d35c5b89bc4bc1bf27ff92a05c57d603f52",
+    "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/H_L/system.xml": "075b43a4fc087c4c0b94d80d02b32acfc5f65751b637c9cd5b50482c75a3e9e4",
+    "src/alchemy_inputs/corrected_impropers/pos5/A/system.xml": "c191ac171ff6b1b0888e342bf7a91f1ed3559663cb444cc9780b8973eda078db",
+    "src/alchemy_inputs/corrected_impropers/pos5/A/positions.npy": "ec2b387c65a20f869ce64ba6c2c18922b5900949114a88619e036f4fa0c3de3f",
+    "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/H_D/source_100ps_full.npz": "3612fe04de34f865858d1b5d418ba9d274326fcd3d28401f10d84fd6492d7ce6",
+    "src/forcefield_controls/chind_canonical_transfer_Psi5_v1/prepared_v4/H_L/source_100ps_full.npz": "569c8e55db1bfc605f26e764af1f9e9a5396ba82b8332948ce025e2fa2cf97a6"
+  },
+  "operations": {
+    "Context_calls": 0,
+    "GPU_calls": 0,
+    "force_energy_queries": 0,
+    "MD_steps": 0,
+    "minimization": 0,
+    "constraint_projection": 0,
+    "velocity_generation": 0
+  },
+  "artifact_sha256": {
+    "src/stationary_AB_sources_v1/prepared_v2/analysis_regions.json": "90cde0e2e6839c88c207c397a4c68525417ee4d64685d401ca69f439ba90407d",
+    "src/stationary_AB_sources_v1/prepared_v2/topology.pdb": "558199717fb3b29d74885a7333d9b2941ccdb686c5336f47e53c1c9c08326eb7",
+    "src/stationary_AB_sources_v1/prepared_v2/models/chiND_transfer/removed_force_6.xml": "5a212bfdeb577b26298776f9e18b6874f07a93ab7c6572d52809b9d5bdf269e3",
+    "src/stationary_AB_sources_v1/prepared_v2/models/chiND_transfer/removed_force_7.xml": "5bed92c88f14d40b0d324220b67e5420c82e857b2da69eda425ded8bcfb0b0f1",
+    "src/stationary_AB_sources_v1/prepared_v2/models/chiND_transfer/system.xml": "fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952",
+    "src/stationary_AB_sources_v1/prepared_v2/models/IDRP/removed_force_6.xml": "5a212bfdeb577b26298776f9e18b6874f07a93ab7c6572d52809b9d5bdf269e3",
+    "src/stationary_AB_sources_v1/prepared_v2/models/IDRP/removed_force_7.xml": "5bed92c88f14d40b0d324220b67e5420c82e857b2da69eda425ded8bcfb0b0f1",
+    "src/stationary_AB_sources_v1/prepared_v2/models/IDRP/system.xml": "b88ca530f78cd1dc88f3f670c450f98d15937de190790ee154f4f6ee725da37c",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/A/box_nm.npy": "2b6019cb92e3348933299a3ef3c4f0eb6635cc5ac36c3b2e3426eb4526e3656d",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/A/positions.npy": "ec2b387c65a20f869ce64ba6c2c18922b5900949114a88619e036f4fa0c3de3f",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/H_D/source_100ps_full.npz": "3612fe04de34f865858d1b5d418ba9d274326fcd3d28401f10d84fd6492d7ce6",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/H_L/source_100ps_full.npz": "569c8e55db1bfc605f26e764af1f9e9a5396ba82b8332948ce025e2fa2cf97a6"
+  }
+}

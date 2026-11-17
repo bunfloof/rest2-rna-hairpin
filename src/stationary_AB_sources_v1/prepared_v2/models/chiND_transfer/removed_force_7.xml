@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<Force energy="0.5*umbrella_d58_k_kJ_mol_nm2*(distance(g1,g2)-umbrella_d58_center_nm)^2+0.5*umbrella_N1_OP2_k_kJ_mol_nm2*(distance(g3,g4)-umbrella_N1_OP2_center_nm)^2" forceGroup="31" groups="4" name="Native Psi d58 and N1-OP2 harmonic umbrellas df752c4a0607477e904d07f528a89bb8d9a7eab609fa40e86135ed9cefb40972" type="CustomCentroidBondForce" usesPeriodic="0" version="3">
+	<PerBondParameters/>
+	<GlobalParameters>
+		<Parameter default=".9110358135744618" name="umbrella_d58_center_nm"/>
+		<Parameter default=".2759837747124529" name="umbrella_N1_OP2_center_nm"/>
+		<Parameter default="0" name="umbrella_d58_k_kJ_mol_nm2"/>
+		<Parameter default="0" name="umbrella_N1_OP2_k_kJ_mol_nm2"/>
+	</GlobalParameters>
+	<EnergyParameterDerivatives>
+		<Parameter name="umbrella_d58_center_nm"/>
+		<Parameter name="umbrella_N1_OP2_center_nm"/>
+		<Parameter name="umbrella_d58_k_kJ_mol_nm2"/>
+		<Parameter name="umbrella_N1_OP2_k_kJ_mol_nm2"/>
+	</EnergyParameterDerivatives>
+	<Groups>
+		<Group>
+			<Particle p="150" weight=".16666666666666666"/>
+			<Particle p="148" weight=".16666666666666666"/>
+			<Particle p="147" weight=".16666666666666666"/>
+			<Particle p="145" weight=".16666666666666666"/>
+			<Particle p="144" weight=".16666666666666666"/>
+			<Particle p="151" weight=".16666666666666666"/>
+		</Group>
+		<Group>
+			<Particle p="240" weight=".16666666666666666"/>
+			<Particle p="242" weight=".16666666666666666"/>
+			<Particle p="246" weight=".16666666666666666"/>
+			<Particle p="247" weight=".16666666666666666"/>
+			<Particle p="237" weight=".16666666666666666"/>
+			<Particle p="238" weight=".16666666666666666"/>
+		</Group>
+		<Group>
+			<Particle p="150" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="101" weight="1"/>
+		</Group>
+	</Groups>
+	<Bonds>
+		<Bond g1="0" g2="1" g3="2" g4="3"/>
+	</Bonds>
+	<Functions/>
+</Force>

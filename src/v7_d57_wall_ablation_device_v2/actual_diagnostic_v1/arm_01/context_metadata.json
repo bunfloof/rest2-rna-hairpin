@@ -1,0 +1,21 @@
+{
+  "actual_pme_alpha_per_nm": 3.2893431387452243,
+  "actual_pme_grid": [
+    96,
+    96,
+    70
+  ],
+  "openmm_version": "8.6.1.dev-b399af4",
+  "platform": "OpenCL",
+  "properties": {
+    "DeviceIndex": "0",
+    "DeviceName": "NVIDIA RTX A1000 Laptop GPU",
+    "DisablePmeStream": "false",
+    "OpenCLPlatformIndex": "0",
+    "OpenCLPlatformName": "NVIDIA CUDA",
+    "Precision": "mixed",
+    "UseCpuPme": "false"
+  },
+  "recorded_before_initialization": true,
+  "system_sha256": "8923e1790436e203273801b93634fd5ad185d38f7c07d524ee39051d8c17d934"
+}

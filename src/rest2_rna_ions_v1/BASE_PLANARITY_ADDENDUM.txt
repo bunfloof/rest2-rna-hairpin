@@ -1,0 +1,9 @@
+Prospective analysis clarification, 2026-11-17 UTC, before molecular execution
+
+Because every RNA periodic improper is scaled in the selected auxiliary Hamiltonians, retain base planarity explicitly. Existing C4/Psi5 stacking observations already include their ring-plane RMS values, but the earlier primary descriptor vector did not keep those values as scalars.
+
+For every saved frame compute and retain a twelve-entry base_planarity_rms_nm vector for residues1..12, using the existing frozen HairpinGeometry.plane with the whole RNA coordinates and box=None. Its explicit ring groups contain nine ring atoms for purines and six for pyrimidines/modified pyrimidines. Each entry is the RMS perpendicular displacement from that base's least-squares fitted ring plane.
+
+Summarize all twelve residues by fixed window and Hamiltonian label, and separately for ALL unfiltered lambda1 observations, retaining means, fixed percentiles and maxima. An optional per-frame maximum across the twelve rings is descriptive. No planarity threshold, frame exclusion, automatic simulation abort or claim of force-field validity is introduced. This records potential auxiliary structural distortion; hot-label geometry is not a physical population.
+
+This addendum changes only prospective analysis of already required RNA coordinates. The Hamiltonians, producer, source histories, schedule, thresholds for A/B/core, allocation and numerical validation are unchanged. Bind this file with the final analysis code before any production launch. No current REST2 molecular outcomes exist.

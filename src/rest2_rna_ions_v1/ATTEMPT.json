@@ -1,0 +1,6 @@
+{
+  "created_utc": "2026-11-17T00:51:16.638925+00:00",
+  "output": "src/rest2_rna_ions_v1/actual_v1",
+  "release": "src/rest2_rna_ions_v1/ROOT_PRODUCTION_RELEASE.json",
+  "release_sha256": "074be0c9c919b473cc4a292f753eab82d6568126fc143a622fa37fefcc167818"
+}

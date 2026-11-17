@@ -1,0 +1,98 @@
+{
+  "status": "ROOT_ALLOCATED_TWO_FIXED_ZERO_OFFSET_OPENCL_ARITHMETIC_PARITY_CASES",
+  "created_utc": "2026-11-17T00:44:42.102958+00:00",
+  "validator_sha256": "173fd77665e6bdfb88e086497801c13c3d7e5384d19dabde16d587bc5562b10f",
+  "prepared_report": "src/rest2_rna_ions_v1/gpu_arithmetic_parity_prepared_v1/prepared.json",
+  "prepared_sha256": "abc1143665f3e77b6914fa50140ce2670be191a793c3722575df5f593035955e",
+  "amendment_sha256": "2b692e46a07483a1c396bc6afef6ef9da4e7e6c8e0c8f2d362d2f134d5e7d4a4",
+  "capacity_report": "src/rest2_rna_ions_v1/actual_capacity_v1/report.json",
+  "capacity_report_sha256": "a3075b37b719b264b1615dd2fdcb42cd4f550de4d1a979ea4767206a759ff4a1",
+  "capacity_observed_exit_code": 0,
+  "reference_report": "src/rest2_rna_ions_v1/actual_static_v1/report.json",
+  "reference_report_sha256": "aa0e2277e4920f81eeb133c97c8b0eb4649477c6863f71c43d57a3187e158097",
+  "reference_observed_exit_code": 0,
+  "original_failure": {
+    "case_result": "src/rest2_rna_ions_v1/actual_gpu_parity_v1/case_01/comparison.json",
+    "case_result_sha256": "06b7eda0959ea4fe23190dfb83cbb4ea95e34be78a81080962ecf286fd7a6782",
+    "failure": "src/rest2_rna_ions_v1/actual_gpu_parity_v1/failure.json",
+    "failure_sha256": "53d8d00f9b91663c4a432a9d92ad8e0d49ef2bc30628ae8917abff27920496ca",
+    "status_preserved": "FAILED_GPU_PARITY_NO_AUTOMATIC_RETRY",
+    "validator": "src/rest2_rna_ions_v1/validate_gpu_parity.py",
+    "validator_sha256": "a9d0e2eaa71bea94bbe252ce3471de447e9cc2f813bea83123c3b64cf57ab50c"
+  },
+  "original_failed_process_observed_exit_code": 1,
+  "cases": [
+    {
+      "capacity_resident_id": 1,
+      "fixed_system_sha256": "bb5891bbb8111f78d4cf58b880fbb295cbe882e8b82ce7c747d811f9768be564",
+      "lambda_value": 1.0,
+      "preparation_proof": {
+        "added_exception_offsets": 0,
+        "added_global": {
+          "default": 0.0,
+          "name": "parity_zero_offset"
+        },
+        "added_particle_offset": {
+          "charge": 0.0,
+          "epsilon": 0.0,
+          "parameter": "parity_zero_offset",
+          "particle_index": 0,
+          "sigma": 0.0
+        },
+        "all_other_serialized_content_exact_after_inverse": true,
+        "native_fixed_system_sha256": "fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952",
+        "restored_native_serialization_exact": true,
+        "zero_offset_system_sha256": "bb5891bbb8111f78d4cf58b880fbb295cbe882e8b82ce7c747d811f9768be564"
+      },
+      "source": "A"
+    },
+    {
+      "capacity_resident_id": 14,
+      "fixed_system_sha256": "8b41a54766f9fa513c163a9b3e9248fc97994908d6e86160a5063f7f38769c00",
+      "lambda_value": 0.5169166666666666,
+      "preparation_proof": {
+        "added_exception_offsets": 0,
+        "added_global": {
+          "default": 0.0,
+          "name": "parity_zero_offset"
+        },
+        "added_particle_offset": {
+          "charge": 0.0,
+          "epsilon": 0.0,
+          "parameter": "parity_zero_offset",
+          "particle_index": 0,
+          "sigma": 0.0
+        },
+        "all_other_serialized_content_exact_after_inverse": true,
+        "native_fixed_system_sha256": "d2fde2004bcd1286bb82a6bd593a7e03cd26e94ecb9a42966ac5c254ea893208",
+        "restored_native_serialization_exact": true,
+        "zero_offset_system_sha256": "8b41a54766f9fa513c163a9b3e9248fc97994908d6e86160a5063f7f38769c00"
+      },
+      "source": "H_D"
+    }
+  ],
+  "budgets": {
+    "Context_attempts": 2,
+    "MD_steps": 0,
+    "checkpoint_loads": 0,
+    "full_state_energy_force_queries": 4,
+    "maximum_simultaneously_live": 1,
+    "minimizations": 0,
+    "projections": 0,
+    "velocity_draws": 0
+  },
+  "tolerances": {
+    "energy_absolute_kJ_mol": 0.01,
+    "energy_relative": 1e-07,
+    "force_component_absolute_kJ_mol_nm": 0.002,
+    "force_component_relative": 5e-07,
+    "state_and_metadata": "Exact post-warmup state and complete metadata agreement precede E/F comparison"
+  },
+  "output": "src/rest2_rna_ions_v1/actual_gpu_arithmetic_parity_v1",
+  "root_review": "Root fully read retained original validator, full new diff and amendment, final binary save changes, and rehashed19 source dependencies plus4 oracle artifacts. Independently reviewed by strategy_challenge: no material blocker for exactly two fixed Contexts.",
+  "independent_review": "strategy_challenge reported GO before allocation; physical native parameters and exact inverse verified, original tolerances and full-state/metadata comparisons unchanged.",
+  "purpose": "Test source-identified host-versus-GPU self-energy arithmetic confound by adding exactly one physically zero offset to independently scaled fixed native oracles. Does not fit/alter production energies or parameters.",
+  "no_automatic_retry": true,
+  "MD_steps": 0,
+  "production_allocated": false
+}

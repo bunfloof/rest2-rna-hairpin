@@ -1,0 +1,30 @@
+{
+  "status": "ROOT_ALLOCATED_TWO_FIXED_NATIVE_OPENCL_PARITY_CASES",
+  "date_utc": "2026-11-17",
+  "validator_sha256": "a9d0e2eaa71bea94bbe252ce3471de447e9cc2f813bea83123c3b64cf57ab50c",
+  "static_helper_sha256": "2d8d072c27a9cf0c4feeb9f84ea44e20a81642f9470dbfccab21998e8400957d",
+  "capacity_report_sha256": "a3075b37b719b264b1615dd2fdcb42cd4f550de4d1a979ea4767206a759ff4a1",
+  "capacity_session": 60385,
+  "capacity_observed_exit_code": 0,
+  "reference_report_sha256": "aa0e2277e4920f81eeb133c97c8b0eb4649477c6863f71c43d57a3187e158097",
+  "output": "research/rest2_rna_ions_v1/actual_gpu_parity_v1",
+  "purpose": "Compare two completed dynamic GPU capacity snapshots with independently parameter-scaled native fixed Systems on the same actual backend. This adds no dynamic Context or repeated capacity cohort.",
+  "cases": [
+    {"source": "A", "lambda_formula": "1", "saved_capacity_resident": 1},
+    {"source": "H_D", "lambda_formula": "310.15/600", "saved_capacity_resident": 14}
+  ],
+  "maximum_Context_attempts": 2,
+  "maximum_simultaneously_live": 1,
+  "full_energy_force_queries": 4,
+  "MD_steps": 0,
+  "minimizations": 0,
+  "projections": 0,
+  "thermal_velocity_draws": 0,
+  "checkpoint_loads": 0,
+  "automatic_retries": 0,
+  "admissibility": "Exact saved vs fresh post-warmup full x/v/box and complete platform/PME/common-global agreement before energy/force comparison.",
+  "energy_tolerance": "0.01 + 1e-7*max(abs(E_fixed),abs(E_dynamic)) kJ/mol",
+  "force_component_tolerance": "0.002 + 5e-7*max(abs(F_fixed),abs(F_dynamic)) kJ/mol/nm",
+  "root_review": "Read complete new validator before launch; independent reviewer supports the actual-backend comparison and prospective tolerances. Preserve failures and do not loosen tolerances after outcomes.",
+  "scope": "Limited new-Hamiltonian backend implementation check. No sampling or broad numerical-precision admission; production remains unreleased."
+}

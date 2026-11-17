@@ -1,0 +1,286 @@
+{
+  "A": {
+    "name": "A",
+    "boundaries": [
+      {
+        "name": "d57",
+        "first": [
+          150,
+          148,
+          147,
+          145,
+          144,
+          151
+        ],
+        "second": [
+          202,
+          212,
+          211,
+          207,
+          205,
+          203
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.6,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "d58",
+        "first": [
+          150,
+          148,
+          147,
+          145,
+          144,
+          151
+        ],
+        "second": [
+          240,
+          242,
+          246,
+          247,
+          237,
+          238
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.72,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_10N3_3N1",
+        "first": [
+          308
+        ],
+        "second": [
+          87
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_3N6_10O4",
+        "first": [
+          84
+        ],
+        "second": [
+          307
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_9N1_4N3",
+        "first": [
+          274
+        ],
+        "second": [
+          120
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_4N4_9O6",
+        "first": [
+          117
+        ],
+        "second": [
+          273
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_9N2_4O2",
+        "first": [
+          277
+        ],
+        "second": [
+          122
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      }
+    ]
+  },
+  "B": {
+    "name": "B",
+    "boundaries": [
+      {
+        "name": "d57",
+        "first": [
+          150,
+          148,
+          147,
+          145,
+          144,
+          151
+        ],
+        "second": [
+          202,
+          212,
+          211,
+          207,
+          205,
+          203
+        ],
+        "lower_nm": 0.72,
+        "upper_nm": null,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "d58",
+        "first": [
+          150,
+          148,
+          147,
+          145,
+          144,
+          151
+        ],
+        "second": [
+          240,
+          242,
+          246,
+          247,
+          237,
+          238
+        ],
+        "lower_nm": 0.7,
+        "upper_nm": null,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_10N3_3N1",
+        "first": [
+          308
+        ],
+        "second": [
+          87
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_3N6_10O4",
+        "first": [
+          84
+        ],
+        "second": [
+          307
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_9N1_4N3",
+        "first": [
+          274
+        ],
+        "second": [
+          120
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_4N4_9O6",
+        "first": [
+          117
+        ],
+        "second": [
+          273
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_9N2_4O2",
+        "first": [
+          277
+        ],
+        "second": [
+          122
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      }
+    ]
+  },
+  "core": {
+    "name": "common_paired_core",
+    "boundaries": [
+      {
+        "name": "stem_10N3_3N1",
+        "first": [
+          308
+        ],
+        "second": [
+          87
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_3N6_10O4",
+        "first": [
+          84
+        ],
+        "second": [
+          307
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_9N1_4N3",
+        "first": [
+          274
+        ],
+        "second": [
+          120
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_4N4_9O6",
+        "first": [
+          117
+        ],
+        "second": [
+          273
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      },
+      {
+        "name": "stem_9N2_4O2",
+        "first": [
+          277
+        ],
+        "second": [
+          122
+        ],
+        "lower_nm": null,
+        "upper_nm": 0.4,
+        "stiffness_kj_mol_nm2": 1000.0
+      }
+    ]
+  },
+  "scope": "A/B are analysis predicates only. Only common core has a Force; no d57/d58 region walls."
+}

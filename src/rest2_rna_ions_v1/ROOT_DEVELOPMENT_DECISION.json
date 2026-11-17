@@ -1,0 +1,54 @@
+{
+  "status": "ROOT_SELECTED_METHOD_DEVELOPMENT_NOT_MD_RELEASE",
+  "date_utc": "2026-11-17",
+  "completed_predecessor": {
+    "receipt": "research/checkpoints/20261117T000153007704Z_stationary_v2_all_analysis_complete.json",
+    "sha256": "3198fde364ac07e46ba88a5169aabcd16f24a45d75fa8447b447749f4dbaa7c7",
+    "finding": "Partial molecular access; strong starting-history dependence; N2 zero sampled A runs spanning10ps. No equilibrium or chemical conclusion."
+  },
+  "chosen_method": "Neutral whole-RNA-plus-all-75-ion REST2-type Hamiltonian tempering, unscaled bonds/angles/core and exact lambda1 source target; no packing bias.",
+  "source_system_sha256": "fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952",
+  "plan_sha256": "252619f0496a97250cc57b8ed65980c298e90f8f22dd040367e5d420fa65c4cf",
+  "analysis_plan_sha256": "c1edf03895391e2fe91cb21a84864baa5c9681d681a1e53671d7b0b11a7b6576",
+  "builder_sha256": "0653d3e45e203c4b39fe9a9542c6907aaaf72dec33856cfd3ec4699824a6d480",
+  "builder_manifest_sha256": "f31613bd201dfcd8d9ade2ba3647c5321337594c16cfe902eb1ca6b2fa8787b1",
+  "independent_scientific_review_sha256": "6ef727255555ac59751e579734ec63c9d412ead215772a73fe19ac07bbba0a26",
+  "independent_method_assessment_sha256": "1fc5dc260878b5ad478056455dd2252fe47dec65df562276b24a236337db091c",
+  "root_review": "Read complete builder and both prospective assessments; scaling, neutral partition and exact inverse source serialization are coherent. Actual energy/force identity, changed Context capacity and runner correctness remain to be demonstrated.",
+  "planned_but_unreleased_protocol": {
+    "networks": 2,
+    "residents_per_network": 14,
+    "preparation_ps_per_resident": 200,
+    "fixed_ps_per_resident": 2000,
+    "aggregate_ns": 61.6,
+    "effective_temperature_range_K": [310.15, 600.0],
+    "actual_temperature_K": 310.15,
+    "pressure_bar": 1.0,
+    "direct_total_energy_labels_per_saved_frame": 14,
+    "all_frames": 123200,
+    "exchange_attempts": 52000,
+    "automatic_extension": false
+  },
+  "storage_observation": {
+    "scope": "Closed v2 file metadata, read-only; new recorder overhead unmeasured.",
+    "v2_capture_files": 18415,
+    "v2_capture_bytes": 2464656697,
+    "v2_primary_analysis_bytes": 215983376,
+    "v2_self_image_analysis_bytes": 20508269,
+    "C_free_bytes": 47056863232,
+    "correction": "The measured v2 capture is2.29539GiB for61.6ns. The older0.285GiB/ns estimate is not the rate of this completed recorder and is not used for a new storage claim."
+  },
+  "allocated_by_this_record": {
+    "Contexts": 0,
+    "MD_steps": 0,
+    "minimizations": 0
+  },
+  "remaining_before_molecular_execution": [
+    "Bounded independent static energy/force checks with native fixed-parameter oracle.",
+    "Final runner and analysis implementation, relevant pure tests and review.",
+    "Fourteen-resident zero-step OpenCL capacity and full energy-vector timing check.",
+    "Concrete separately recorded production allocation binding all final code and reports."
+  ],
+  "publication_ready": false,
+  "equilibrium_or_chemical_effect_established": false
+}

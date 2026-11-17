@@ -1,0 +1,78 @@
+<?xml version="1.0" ?>
+<Force energy="0.5*k*(lower_active*max(0,lower-distance(g1,g2))^2+upper_active*max(0,distance(g1,g2)-upper)^2)" forceGroup="30" groups="2" name="Zero-inside region B 85c1f95f45771ba4496283ac8eb225faabd5fd4daf2b2f9d894a0e802633a418" type="CustomCentroidBondForce" usesPeriodic="0" version="3">
+	<PerBondParameters>
+		<Parameter name="k"/>
+		<Parameter name="lower_active"/>
+		<Parameter name="lower"/>
+		<Parameter name="upper_active"/>
+		<Parameter name="upper"/>
+	</PerBondParameters>
+	<GlobalParameters/>
+	<EnergyParameterDerivatives/>
+	<Groups>
+		<Group>
+			<Particle p="150" weight=".16666666666666666"/>
+			<Particle p="148" weight=".16666666666666666"/>
+			<Particle p="147" weight=".16666666666666666"/>
+			<Particle p="145" weight=".16666666666666666"/>
+			<Particle p="144" weight=".16666666666666666"/>
+			<Particle p="151" weight=".16666666666666666"/>
+		</Group>
+		<Group>
+			<Particle p="202" weight=".16666666666666666"/>
+			<Particle p="212" weight=".16666666666666666"/>
+			<Particle p="211" weight=".16666666666666666"/>
+			<Particle p="207" weight=".16666666666666666"/>
+			<Particle p="205" weight=".16666666666666666"/>
+			<Particle p="203" weight=".16666666666666666"/>
+		</Group>
+		<Group>
+			<Particle p="240" weight=".16666666666666666"/>
+			<Particle p="242" weight=".16666666666666666"/>
+			<Particle p="246" weight=".16666666666666666"/>
+			<Particle p="247" weight=".16666666666666666"/>
+			<Particle p="237" weight=".16666666666666666"/>
+			<Particle p="238" weight=".16666666666666666"/>
+		</Group>
+		<Group>
+			<Particle p="308" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="87" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="84" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="307" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="274" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="120" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="117" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="273" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="277" weight="1"/>
+		</Group>
+		<Group>
+			<Particle p="122" weight="1"/>
+		</Group>
+	</Groups>
+	<Bonds>
+		<Bond g1="0" g2="1" param1="1000" param2="1" param3=".72" param4="0" param5="0"/>
+		<Bond g1="0" g2="2" param1="1000" param2="1" param3=".7" param4="0" param5="0"/>
+		<Bond g1="3" g2="4" param1="1000" param2="0" param3="0" param4="1" param5=".4"/>
+		<Bond g1="5" g2="6" param1="1000" param2="0" param3="0" param4="1" param5=".4"/>
+		<Bond g1="7" g2="8" param1="1000" param2="0" param3="0" param4="1" param5=".4"/>
+		<Bond g1="9" g2="10" param1="1000" param2="0" param3="0" param4="1" param5=".4"/>
+		<Bond g1="11" g2="12" param1="1000" param2="0" param3="0" param4="1" param5=".4"/>
+	</Bonds>
+	<Functions/>
+</Force>
