@@ -8,7 +8,6 @@ HERE=Path(__file__).resolve().parent;R=HERE.parent;PRIMARY=HERE
 CERTIFIED=R/'hairpin_analysis/audit_periodic_self_images.py'
 CERTIFIED_SHA='2481031944bcea4d3d3d9887e1d0b7841356fa95f057afa41a5a4f6e198a9821'
 MODEL=R/'stationary_AB_sources_v1/prepared_v2/manifest.json'
-MODEL_SHA='26192238f72effbdfe794b5e85a620e050346891b2e73d74739088a483f18fd9'
 COUNTS=dict(networks=2,residents=28,all_frames=123200,preparation_frames=11200,stationary_frames=112000,exchange_attempts=52000)
 STATUS='COMPLETE_ALL_FRAME_REST2_PERIODIC_SELF_IMAGE_GEOMETRY_SUPPLEMENT'
 SCALARS=('minimum_nm','heavy_atom_diameter_nm','outside_cube_lower_bound_nm','certificate_margin_nm','volume_nm3','whole_RNA_max_covalent_bond_nm','separation_minus_cutoff_nm')
@@ -23,24 +22,24 @@ def sha(path):
     with Path(path).open('rb')as f:
         for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
     return h.hexdigest()
-def read(p):return json.loads(Path(p).read_text())
+def read(p):
+    if p == MODEL:
+        return primary.source_manifest.load_manifest(p)[0]
+    return json.loads(Path(p).read_text())
 def write(p,value):Path(p).write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
 def module(name,path):
     spec=importlib.util.spec_from_file_location(name,path);out=importlib.util.module_from_spec(spec);sys.modules[name]=out;spec.loader.exec_module(out);return out
 
 require(sha(CERTIFIED)==CERTIFIED_SHA,'Certified primitive changed')
 sys.path.insert(0,str(PRIMARY));primary=module('frozen_primary_stationary_analysis_for_self_image',PRIMARY/'analyze.py')
-# The older certified module imports a helper whose historical absolute import
-# is also named "geometry". Bind that import to its own unchanged hairpin module,
-# then restore the primary analyzer's geometry module; neither source is edited.
-primary_geometry_module=sys.modules.get('geometry')
+MODEL_SHA = sha(MODEL)
+require(MODEL_SHA in primary.source_manifest.MANIFEST_DIGESTS, 'Source/model manifest changed')
+primary_geometry_module=sys.modules.get('geometry') # Both analysis modules import a helper named geometry
 sys.modules['geometry']=sys.modules.get('hairpin_analysis.geometry') or module('certified_hairpin_geometry',R/'hairpin_analysis/geometry.py')
 try:certified=module('certified_periodic_self_image_geometry',CERTIFIED)
 finally:
     if primary_geometry_module is not None:sys.modules['geometry']=primary_geometry_module
     else:sys.modules.pop('geometry',None)
-# The certified module disables Context construction process-wide. Neither the
-# primary capture checker nor this supplement creates a Context or evaluates energy.
 
 def topology():
     require(sha(MODEL)==MODEL_SHA,'Source/model manifest changed');manifest=read(MODEL)

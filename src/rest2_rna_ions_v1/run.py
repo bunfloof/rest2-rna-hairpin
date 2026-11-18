@@ -23,9 +23,10 @@ HERE = Path(__file__).resolve().parent
 R = HERE.parent
 sys.path.insert(0, str(R))
 from rest2_rna_ions_v1 import tempering
+from stationary_AB_sources_v1 import manifest as source_manifest
 from resident_packing_engine_check_v1 import run as engine
 from stationary_AB_packing_v2 import atomic_replace
-from stationary_packing_bias_v1 import packing  # Geometry helpers only; no packing Force.
+from stationary_packing_bias_v1 import packing
 from substate_methods import boundary
 from hairpin_analysis.geometry import HairpinGeometry, minimum_image
 
@@ -44,11 +45,11 @@ ESTIMATED_OUTPUT_BYTES, MINIMUM_FREE_BYTES = 6 * 2**30, 14 * 2**30
 PASS = 'COMPLETE_FIXED_TWO_NETWORK_REST2_RNA_IONS_FEASIBILITY'
 PINS = {
     PLAN: '252619f0496a97250cc57b8ed65980c298e90f8f22dd040367e5d420fa65c4cf',
-    MODEL: '26192238f72effbdfe794b5e85a620e050346891b2e73d74739088a483f18fd9',
+    Path(source_manifest.__file__): '691382067a0f4f38436b55a77d2888748d3dc95fccbd7702095c5bfb3ea008b4',
     SYSTEM: 'fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952',
     Path(tempering.__file__): '0653d3e45e203c4b39fe9a9542c6907aaaf72dec33856cfd3ec4699824a6d480',
     Path(atomic_replace.__file__): '5c498ccd047927863520df0c4f5994eacab612a982cc4d02ac8447bbf03ec800',
-    Path(engine.__file__): '37a2de4e6521675dabd7d75d534d707f818d7bbb78973d8366846833191c75ca',
+    Path(engine.__file__): '76d9a5afbd9d64222c382c29f1f7a2298cd88ad8769ec7d6ba14ab87f7ffb8a7',
     Path(packing.__file__): 'ea225adabac4cabccc305c7ffa07cdda47601cd189c3fb3788e3d35bd688955e',
     Path(boundary.__file__): '828b04b13c83ae51497ff8baa4161e21fbe25516b39f53a9dae8b0ea8049fc06',
     R / 'hairpin_analysis/geometry.py': '586ee602f7a873d648d094860962560c04a4ae74c8a4eee4cd533a40b47aa851',
@@ -67,7 +68,6 @@ def append(path, data):
 
 
 def all_locks():
-    # New validator locks use an underscore; preserve the older lock vocabulary too.
     return sorted(set(engine.all_locks()) | {p for p in R.rglob('*_EXECUTION.lock') if p.is_file()})
 
 
@@ -120,7 +120,7 @@ def prepare():
     for path, expected in PINS.items():
         require(sha(path) == expected, 'Changed pinned input: ' + str(path))
         pins[str(path)] = expected
-    model = json.loads(MODEL.read_text())
+    model, pins[str(MODEL)] = source_manifest.load_manifest(MODEL)
     require(model['status'] == 'PREPARED_CONTEXT_FREE_COMMON_AB_SOURCES_NOT_INITIALIZED_OR_EQUILIBRATED',
             'Unexpected common source package')
     top_path = MODEL.parent / 'topology.pdb'
@@ -197,7 +197,7 @@ class BudgetIntegrator(mm.LangevinMiddleIntegrator):
     def step(self, n):
         require(type(n) is int and n == SAMPLE_STEPS and self.reserved_steps + n <= FINAL_STEPS,
                 'Integration budget exceeded')
-        self.reserved_steps += n  # Reserve before the engine call; never retry propagation.
+        self.reserved_steps += n # Count steps even if the engine call fails
         return super().step(n)
 
 
@@ -316,7 +316,7 @@ def attempt_exchange(ci, cj, ii, jj, li, lj, permutation, caches, label_records,
     eij, ejj = (caches[jj]['U_k_kJ_mol'][k - 1] for k in (li, lj))
     loga = log_acceptance(BETA, eii, eji, eij, ejj)
     pending['rng_before'] = rng.bit_generator.state
-    raw = float(rng.random())  # Exactly one PCG64 draw for every attempted edge.
+    raw = float(rng.random()) # One draw per attempted edge
     u, logu = 1. - raw, math.log(1. - raw)
     accepted = logu <= loga
     pending.update(stage='decision_before_pair_write', rng_after=rng.bit_generator.state,
@@ -328,7 +328,7 @@ def attempt_exchange(ci, cj, ii, jj, li, lj, permutation, caches, label_records,
                    uniform_raw_rng=raw, uniform=u, log_uniform=logu,
                    log_acceptance=loga if math.isfinite(loga) else '-inf', accepted=accepted,
                    pair_writes_completed=[False, False])
-    write_pending()  # File retry cannot repeat this draw or an engine operation.
+    write_pending() # Save the draw before touching either resident
     updated = permutation.copy()
     if accepted:
         for which, context, target in ((0, ci, lj), (1, cj, li)):
@@ -688,13 +688,16 @@ def read_bound_report(release, key, expected_status):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--execute', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--execute', action='store_true')
+    mode.add_argument('--prepare-output', type=Path, help='Write the context-free preparation report to a new file')
     parser.add_argument('--release', type=Path)
     args = parser.parse_args()
     summary, systems, sources, top, groups, regions = prepare()
     if not args.execute:
-        new(PREPARED, encoded(summary))
-        print(json.dumps(dict(status=summary['status'], prepared=str(PREPARED), sha256=sha(PREPARED), Contexts=0, MD_steps=0)))
+        destination = args.prepare_output or PREPARED
+        new(destination, encoded(summary))
+        print(json.dumps(dict(status=summary['status'], prepared=str(destination), sha256=sha(destination), Contexts=0, MD_steps=0)))
         return
     require(args.release is not None, 'Explicit root release required')
     release = json.loads(args.release.read_text())

@@ -14,13 +14,14 @@ from openmm import app, unit
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
 sys.path.insert(0, str(R))
+from stationary_AB_sources_v1 import manifest as source_manifest
 from stationary_packing_bias_v1 import packing
 
 N = 14
 MODEL = R/'stationary_AB_sources_v1/prepared_v2/manifest.json'
 SYSTEM = R/'stationary_AB_sources_v1/prepared_v2/models/chiND_transfer/system.xml'
 REFERENCE_METADATA = R/'v7_d57_wall_ablation_device_v2/actual_diagnostic_v1/arm_01/context_metadata.json'
-PINS = {MODEL: '26192238f72effbdfe794b5e85a620e050346891b2e73d74739088a483f18fd9',
+PINS = {Path(source_manifest.__file__): '691382067a0f4f38436b55a77d2888748d3dc95fccbd7702095c5bfb3ea008b4',
         SYSTEM: 'fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952',
         Path(packing.__file__): 'ea225adabac4cabccc305c7ffa07cdda47601cd189c3fb3788e3d35bd688955e',
         REFERENCE_METADATA: 'c375ef2dae69f4182c5a4446d0f175982398f967ff7c8da711cf5fa16f6be36f'}
@@ -74,7 +75,7 @@ def prepare():
     pins = {str(HERE/'PLAN.txt'): sha(HERE/'PLAN.txt'), str(Path(__file__).resolve()): sha(__file__)}
     for p, expected in PINS.items():
         require(sha(p) == expected, 'Changed pinned source: '+str(p)); pins[str(p)] = expected
-    manifest = json.loads(MODEL.read_text())
+    manifest, pins[str(MODEL)] = source_manifest.load_manifest(MODEL)
     require(manifest['status'] == 'PREPARED_CONTEXT_FREE_COMMON_AB_SOURCES_NOT_INITIALIZED_OR_EQUILIBRATED', 'Wrong common source package')
     topology_path = MODEL.parent/'topology.pdb'
     selected = {s['id']: s for s in manifest['sources'] if s['id'] in ('H_D', 'H_L')}
@@ -122,8 +123,7 @@ def arrays_and_energy(context, archive_path, force_groups=-1, full_forces=False)
     if full_forces: arrays['forces_kJ_mol_nm'] = np.asarray(state.getForces(asNumpy=True).value_in_unit(unit.kilojoule_per_mole/unit.nanometer), np.float64)
     energy = float(state.getPotentialEnergy().value_in_unit(unit.kilojoule_per_mole))
     kinetic = float(state.getKineticEnergy().value_in_unit(unit.kilojoule_per_mole))
-    # Preserve raw results before finite/state assertions, including failure arrays.
-    save_arrays(archive_path, arrays)
+    save_arrays(archive_path, arrays) # Keep the raw arrays if validation fails
     new(Path(archive_path).with_suffix('.raw_query.json'), encoded({'potential_kJ_mol_repr': repr(energy), 'kinetic_kJ_mol_repr': repr(kinetic),
         'query_force_groups_unsigned': force_groups & 0xffffffff, 'full_forces_requested': full_forces,
         'time_ps_repr': repr(state.getTime().value_in_unit(unit.picosecond)), 'step': context.getStepCount()}))
@@ -191,7 +191,6 @@ def execute(summary, systems, sources, groups, output, gate):
         desired = [packing.parameters(left), packing.parameters(right)]
         before = [packing.actual_parameters(residents[i]['context']) for i in (0, 1)]
         event('PAIR_UPDATE_BEGIN', tag=tag, before=before, desired=desired)
-        # No integration exists anywhere in this program. Any error aborts execute.
         for i in (0, 1): packing.set_parameters(residents[i]['context'], desired[i])
         require([packing.actual_parameters(residents[i]['context']) for i in (0, 1)] == desired, 'Incomplete pair label update')
         for i in (0, 1): bias_query(i, tag)
@@ -229,7 +228,6 @@ def execute(summary, systems, sources, groups, output, gate):
             new(resident['folder']/'all_14_live.json', encoded(row | {'resident_count_at_query': len(residents), 'state_unchanged': True}))
         stage = 'two_resident_arbitrary_label_tests'
         pair_update(TEST_A, TEST_B, 'test_initial_A_B')
-        # Four label/configuration energies on fixed warmed states; restore each probe.
         for index, old, other in ((0, TEST_A, TEST_B), (1, TEST_B, TEST_A)):
             packing.set_parameters(residents[index]['context'], other); bias_query(index, 'counterfactual_other_label')
             packing.set_parameters(residents[index]['context'], old); bias_query(index, 'counterfactual_probe_restored')

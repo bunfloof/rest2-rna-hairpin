@@ -20,8 +20,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import validate_static as static
 
-STATIC_SHA = '2d8d072c27a9cf0c4feeb9f84ea44e20a81642f9470dbfccab21998e8400957d'
-RUNNER_SHA = '25fc9e940f4e6ce094ff95f7da38e0668207d1d8bb06e119cb31b6df7b64e15f'
+STATIC_SHA = 'bf5b303c875c75f47254a03805420169613e9c67b5578bc4c4a8ed0e8fdf1167'
+RUNNER_SHA = '915ad8ced61e4b0d2967f81031a7acd5d17f64c4469b303546c7da069be76b07'
 REFERENCE_SHA = 'aa0e2277e4920f81eeb133c97c8b0eb4649477c6863f71c43d57a3187e158097'
 PASS = 'PASS_TWO_FIXED_NATIVE_OPENCL_REST2_PARITY_ZERO_MD'
 LOCK = HERE/'GPU_PARITY_EXECUTION.lock'
@@ -123,7 +123,6 @@ def compare_one(case, oracle, source, saved, output, budget, query_count):
         require(query_count[0] < 4, 'Full query budget exceeded'); query_count[0] += 1
         fixed, energy = static.snapshot(context, folder/'comparison_full')
         static.unchanged(fixed, warm); static.unchanged(fixed, saved['arrays'])
-        # Native fixed Systems have no REST globals; all other Context globals match.
         fixed_params = json.loads((folder/'comparison_full.json').read_text())['actual_parameters']
         expected_params = {k:v for k,v in saved['parameters'].items() if k not in static.tempering.NAMES}
         require(fixed_params == expected_params, 'Common target/barostat parameters differ')

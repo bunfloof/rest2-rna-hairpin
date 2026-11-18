@@ -1,6 +1,6 @@
 # Keep the exact bytes used by the run checksums
-src/** -text
-results/** -text
+src/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+results/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 *.sl text eol=lf
 *.sh text eol=lf
 *.bin binary

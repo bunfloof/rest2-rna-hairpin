@@ -7,6 +7,7 @@ import openmm as mm
 from openmm import app,unit
 
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parent;sys.path.insert(0,str(ROOT))
+from stationary_AB_sources_v1 import manifest as source_manifest
 from rest2_rna_ions_v1 import diagnostics,tempering
 from stationary_AB_packing_analysis_v2 import geometry
 from bias_label_exchange_math_v1 import exchange
@@ -313,7 +314,8 @@ def compare_networks(networks):
     return dict(fixed_windows=windows,interpretation='Separate histories and reference/all-label views. Every occupied tail retained; no pooling, significance claim or automatic agreement. Network2 parity identifies H_D/H_L source residents; shared coarse packing does not establish identical geometry.')
 
 def analysis_dependencies():
-    pins={ROOT/'alchemy_analysis/mbar.py':'087f5a9427700dc59412417e4ddebbada6e98fb8ebfcddbb2a11a93d9ce5b673',
+    pins={ROOT/'alchemy_analysis/mbar.py':'5a11b9cc619830315b6ed63b1c4ad9d084472f49a19683bd59c7c4d6960901e8',
+        Path(source_manifest.__file__):'691382067a0f4f38436b55a77d2888748d3dc95fccbd7702095c5bfb3ea008b4',
         REFERENCE_METADATA:'c375ef2dae69f4182c5a4446d0f175982398f967ff7c8da711cf5fa16f6be36f',
         Path(geometry.__file__):'c68b8dd23ff4f88c2d812e417d9d9146264082147e3d7865fe740e048f8d12ca',
         Path(diagnostics.stable.__file__):'04705719a3a942da1e5629cb0549f84f348b072383ff54c20d444034e0ce80ce',
@@ -329,8 +331,10 @@ def main():
     output=args.output.resolve();require(output.parent==HERE and not output.exists(),'Use a fresh output directory in this analysis package')
     codehashes=analysis_dependencies()
     root,report,summary,reports=complete_report(args.report,args.report_sha256,args.producer_sha256)
-    model=read(MODEL);sources={};inputhashes={str(MODEL):sha(MODEL),str(args.report.resolve()):args.report_sha256}
-    require(sha(MODEL)=='26192238f72effbdfe794b5e85a620e050346891b2e73d74739088a483f18fd9' and sha(SYSTEM)==tempering.BASE_SHA256,'Common model/source identity differs')
+    model, model_digest = source_manifest.load_manifest(MODEL)
+    sources = {}
+    inputhashes = {str(MODEL):model_digest, str(args.report.resolve()):args.report_sha256}
+    require(sha(SYSTEM)==tempering.BASE_SHA256,'Common model/source identity differs')
     for path,digest in model['artifact_sha256'].items():require(sha(path)==digest,'Packaged source changed: '+path)
     inputhashes.update(model['artifact_sha256']);inputhashes.update(report['source_and_code_sha256']);inputhashes.update(report['artifact_sha256'])
     for item,network in zip(report['networks'],reports):inputhashes[item['path']]=item['sha256'];inputhashes.update(network['artifact_sha256'])

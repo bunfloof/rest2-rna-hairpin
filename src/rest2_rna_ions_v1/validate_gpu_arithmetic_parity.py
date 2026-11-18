@@ -21,21 +21,21 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import validate_static as static
 
-STATIC_SHA = '2d8d072c27a9cf0c4feeb9f84ea44e20a81642f9470dbfccab21998e8400957d'
-RUNNER_SHA = '25fc9e940f4e6ce094ff95f7da38e0668207d1d8bb06e119cb31b6df7b64e15f'
+STATIC_SHA = 'bf5b303c875c75f47254a03805420169613e9c67b5578bc4c4a8ed0e8fdf1167'
+RUNNER_SHA = '915ad8ced61e4b0d2967f81031a7acd5d17f64c4469b303546c7da069be76b07'
 REFERENCE_SHA = 'aa0e2277e4920f81eeb133c97c8b0eb4649477c6863f71c43d57a3187e158097'
 PASS = 'PASS_TWO_ZERO_OFFSET_NATIVE_OPENCL_REST2_ARITHMETIC_PARITY_ZERO_MD'
 LOCK = HERE/'GPU_ARITHMETIC_PARITY_EXECUTION.lock'
 ZERO_GLOBAL = 'parity_zero_offset'
 AMENDMENT = HERE/'GPU_ARITHMETIC_PARITY_AMENDMENT.txt'
-ORIGINAL = HERE/'validate_gpu_parity.py'
-FAILURE = HERE/'actual_gpu_parity_v1/failure.json'
-FAILED_CASE = HERE/'actual_gpu_parity_v1/case_01/comparison.json'
+ORIGINAL = 'validate_gpu_parity.py'
+FAILURE = 'actual_gpu_parity_v1/failure.json'
+FAILED_CASE = 'actual_gpu_parity_v1/case_01/comparison.json'
 ORIGINAL_PINS = {
     ORIGINAL: 'a9d0e2eaa71bea94bbe252ce3471de447e9cc2f813bea83123c3b64cf57ab50c',
     FAILURE: '53d8d00f9b91663c4a432a9d92ad8e0d49ef2bc30628ae8917abff27920496ca',
     FAILED_CASE: '06b7eda0959ea4fe23190dfb83cbb4ea95e34be78a81080962ecf286fd7a6782',
-    HERE/'actual_gpu_parity_v1/disposal.json': 'bcade565b77f7ccd8115878116389bb824f4730814822f5c4ff00103a846bb14'}
+    'actual_gpu_parity_v1/disposal.json': 'bcade565b77f7ccd8115878116389bb824f4730814822f5c4ff00103a846bb14'}
 E_ATOL, E_RTOL = .01, 1e-7
 F_ATOL, F_RTOL = .002, 5e-7
 CASES = (('A', 1, 1.), ('H_D', 14, 310.15/600.))
@@ -72,18 +72,24 @@ def zero_offset_oracle(native):
         added_exception_offsets=0,all_other_serialized_content_exact_after_inverse=True)
 
 
-def prepare():
+def prepare(original_campaign=HERE):
     require(sha(static.__file__) == STATIC_SHA, 'Frozen static helper changed')
     require(sha(HERE/'run.py') == RUNNER_SHA, 'Capacity producer changed')
     base, dynamic, oracles, sources = static.prepare()
     pins = dict(base['source_and_code_sha256'])
     pins[str(Path(__file__).resolve())] = sha(__file__)
     pins[str(HERE/'run.py')] = RUNNER_SHA
-    for path,digest in ORIGINAL_PINS.items():
+    original_campaign = Path(original_campaign).resolve()
+    for name, digest in ORIGINAL_PINS.items():
+        path = original_campaign / name
         require(sha(path) == digest, 'Original failed comparison/provenance changed')
         pins[str(path)] = digest
     pins[str(AMENDMENT)] = sha(AMENDMENT)
-    failure = json.loads(FAILURE.read_text()); failed_case = json.loads(FAILED_CASE.read_text())
+    failure_path = original_campaign / FAILURE
+    case_path = original_campaign / FAILED_CASE
+    validator_path = original_campaign / ORIGINAL
+    failure = json.loads(failure_path.read_text())
+    failed_case = json.loads(case_path.read_text())
     require(failure['status'] == 'FAILED_GPU_PARITY_NO_AUTOMATIC_RETRY' and failure['Context_attempts'] == 1 and
             failure['full_queries_attempted'] == 2 and failure['MD_steps'] == 0 and failed_case['passes'] is False,
             'Original failure identity/status differs')
@@ -101,8 +107,9 @@ def prepare():
                         force_component_absolute_kJ_mol_nm=F_ATOL, force_component_relative=F_RTOL,
                         state_and_metadata='Exact post-warmup state and complete metadata agreement precede E/F comparison'),
         fixed_oracle='Frozen validate_static.fixed_oracle native edits, then exactly one all-zero particle offset under default-zero parity_zero_offset. Exact XML inverse proved.',
-        original_failed_result=dict(failure=str(FAILURE),failure_sha256=sha(FAILURE),case_result=str(FAILED_CASE),case_result_sha256=sha(FAILED_CASE),
-            validator=str(ORIGINAL),validator_sha256=sha(ORIGINAL),status_preserved='FAILED_GPU_PARITY_NO_AUTOMATIC_RETRY'),
+        original_failed_result=dict(failure=str(failure_path),failure_sha256=pins[str(failure_path)],
+            case_result=str(case_path),case_result_sha256=pins[str(case_path)],validator=str(validator_path),
+            validator_sha256=pins[str(validator_path)],status_preserved='FAILED_GPU_PARITY_NO_AUTOMATIC_RETRY'),
         preparation_operations=dict(Context_calls=0,energy_force_queries=0,MD_steps=0),
         scope='Prepared code only; arithmetic-path hypothesis remains untested. Original failure retained. Not equilibrium, chemistry or precision admission.')
     return report, oracles, sources
@@ -180,7 +187,6 @@ def compare_one(case, oracle, source, saved, output, budget, query_count):
         require(query_count[0] < 4, 'Full query budget exceeded'); query_count[0] += 1
         fixed, energy = static.snapshot(context, folder/'comparison_full')
         static.unchanged(fixed, warm); static.unchanged(fixed, saved['arrays'])
-        # The new global is identically zero; native fixed Systems have no REST globals.
         fixed_params = json.loads((folder/'comparison_full.json').read_text())['actual_parameters']
         require(fixed_params.get(ZERO_GLOBAL) == 0. and not set(static.tempering.NAMES).intersection(fixed_params),
                 'Zero-offset oracle has nonzero extra global or REST globals')
@@ -251,13 +257,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--prepare-output', type=Path)
+    parser.add_argument('--original-campaign', type=Path, default=HERE,
+                        help='Directory containing the original validator and its actual_gpu_parity_v1 results')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--capacity-report', type=Path)
     parser.add_argument('--capacity-report-sha256')
     parser.add_argument('--reference-report', type=Path)
     parser.add_argument('--reference-report-sha256')
     args = parser.parse_args()
-    prepared, oracles, sources = prepare()
+    prepared, oracles, sources = prepare(args.original_campaign)
     if not args.execute:
         if args.prepare_output:
             folder = args.prepare_output.resolve()

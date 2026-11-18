@@ -28,7 +28,9 @@ from openmm import app, unit
 
 HERE = Path(__file__).resolve().parent
 R = HERE.parent
+sys.path.insert(0, str(R))
 sys.path.insert(0, str(HERE))
+from stationary_AB_sources_v1 import manifest as source_manifest
 import tempering
 
 MODEL = R/'stationary_AB_sources_v1/prepared_v2/manifest.json'
@@ -46,11 +48,11 @@ FORCE_RTOL = 1e-9
 REFERENCE_PASS = 'PASS_REST2_REFERENCE_FIXED_PARAMETER_ORACLE_ZERO_MD'
 CAPACITY_PASS = 'PASS_REST2_14_RESIDENT_CAPACITY_ZERO_MD'
 PINS = {
-    MODEL: '26192238f72effbdfe794b5e85a620e050346891b2e73d74739088a483f18fd9',
+    Path(source_manifest.__file__): '691382067a0f4f38436b55a77d2888748d3dc95fccbd7702095c5bfb3ea008b4',
     SYSTEM: 'fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952',
     TOPOLOGY: '558199717fb3b29d74885a7333d9b2941ccdb686c5336f47e53c1c9c08326eb7',
     Path(tempering.__file__): '0653d3e45e203c4b39fe9a9542c6907aaaf72dec33856cfd3ec4699824a6d480',
-    BUILDER: 'f31613bd201dfcd8d9ade2ba3647c5321337594c16cfe902eb1ca6b2fa8787b1',
+    BUILDER: '8ae94531ab97911c6700f269ce533725067695ed8638813268f9e20af50985f7',
     ADMISSION: 'c375ef2dae69f4182c5a4446d0f175982398f967ff7c8da711cf5fa16f6be36f',
 }
 
@@ -153,7 +155,7 @@ def prepare():
     for path, expected in PINS.items():
         require(sha(path) == expected, 'Changed pinned input: '+str(path))
         pins[str(path)] = expected
-    manifest = json.loads(MODEL.read_text())
+    manifest, pins[str(MODEL)] = source_manifest.load_manifest(MODEL)
     base = mm.XmlSerializer.deserialize(SYSTEM.read_text())
     topology = app.PDBFile(str(TOPOLOGY)).topology
     hot, rna, partition = independent_partition(topology, base)
@@ -162,7 +164,6 @@ def prepare():
     dynamic_sha = hashlib.sha256(xml(dynamic).encode()).hexdigest()
     require(dynamic_sha == builder['metadata']['tempered_system_sha256'], 'Dynamic System differs from reviewed build')
     require(partition['hot_indices'] == build_metadata['hot_indices'], 'Builder and independent partitions differ')
-    # An independent inverse removes ONLY the declared new arrays and final force.
     tree = ET.fromstring(xml(dynamic)); forces = tree.find('Forces')
     require(forces[-1].get('type') == 'CustomTorsionForce', 'Missing correction')
     forces.remove(forces[-1]); node = next(f for f in forces if f.get('type') == 'NonbondedForce')
@@ -368,9 +369,9 @@ def capacity(dynamic, sources, output, budget, runner_path, runner_hash):
     runner_pins = {str(path): expected for path, expected in runner.PINS.items()}
     for path, expected in runner_pins.items():
         require(sha(path) == expected, 'Changed direct-vector runner dependency: '+path)
+    _, runner_pins[str(MODEL)] = source_manifest.load_manifest(MODEL)
     labels = runner.labels()
     require(len(labels) == 14, 'Capacity needs the fixed 14-label ladder')
-    # Accept only the runner's declared lambda key, never infer from an energy result.
     lambdas = [float(label['lambda']) for label in labels]
     require(np.allclose(lambdas, T/np.geomspace(T, 600., 14), rtol=1e-14, atol=0), 'Changed capacity ladder')
     residents = []; context = integrator = None; receipts = [gpu_memory()]

@@ -49,9 +49,8 @@ def statistical_inefficiency(values):
     if v==0:return 1.
     n=len(x);m=1<<(2*n-1).bit_length()
     ft=np.fft.rfft(x,m);corr=np.fft.irfft(ft*ft.conj(),m)[:n]/v
-    # Initial-positive paired autocorrelation sum; finite-series taper retained.
     accum=0.
-    for lag in range(1,n-1,2):
+    for lag in range(1,n-1,2): # Sum successive positive pairs of tapered autocorrelations.
         pair=float(corr[lag]+corr[lag+1])
         if pair<=0:break
         accum+=pair
