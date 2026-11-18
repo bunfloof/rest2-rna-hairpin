@@ -1,0 +1,47 @@
+{
+  "MD_steps": 61600000,
+  "artifact_sha256": {
+    "src/rest2_rna_ions_v1/actual_v1/events.jsonl": "133ecfb611f70f147fd18956c7e64af6a046ee676ef73ff9b96959e0549019db",
+    "src/rest2_rna_ions_v1/actual_v1/power_inhibition.json": "4a831b62e8b72ce3bba1b5b7bb479ef46333db712c08bdb0cb54a564492d1390",
+    "src/rest2_rna_ions_v1/actual_v1/power_restore.json": "944185aa39352793cbbb9856bc665d634f31f43972ef9c3ced998877153b9b35",
+    "src/rest2_rna_ions_v1/actual_v1/prepared.json": "23bc71fedfb3ebf8b0ee9e20fd57198431d46ad8451de77273295778741ce823",
+    "src/rest2_rna_ions_v1/actual_v1/release.json": "18df66d48e776746ec636e7424df4d8a0f32133ea4baa3970bf6ccfc831388b8",
+    "src/rest2_rna_ions_v1/actual_v1/storage_initial.json": "dba47919ecb83516015c044e57643fdfbfefbd6dd4c05a5cb489de959981b350",
+    "src/rest2_rna_ions_v1/actual_v1/topology.pdb": "558199717fb3b29d74885a7333d9b2941ccdb686c5336f47e53c1c9c08326eb7"
+  },
+  "exchange_attempts": 52000,
+  "frames": 123200,
+  "networks": [
+    {
+      "network_id": 1,
+      "path": "src/rest2_rna_ions_v1/actual_v1/network_01/report.json",
+      "sha256": "345c3f644c6fcbb0dd56f34e7a38bed8185260fc88af3c697376caa8283816e0"
+    },
+    {
+      "network_id": 2,
+      "path": "src/rest2_rna_ions_v1/actual_v1/network_02/report.json",
+      "sha256": "fa91cf1f3afe2e14baf9f3bcf06b4328dc75867f419e4ef21aaae1c0f80ec2f6"
+    }
+  ],
+  "release_sha256": "074be0c9c919b473cc4a292f753eab82d6568126fc143a622fa37fefcc167818",
+  "scope": "Bounded feasibility; no thermodynamic odds, ratio or confidence interval",
+  "source_and_code_sha256": {
+    "src/hairpin_analysis/geometry.py": "586ee602f7a873d648d094860962560c04a4ae74c8a4eee4cd533a40b47aa851",
+    "src/resident_packing_engine_check_v1/run.py": "37a2de4e6521675dabd7d75d534d707f818d7bbb78973d8366846833191c75ca",
+    "src/rest2_rna_ions_v1/PLAN.txt": "252619f0496a97250cc57b8ed65980c298e90f8f22dd040367e5d420fa65c4cf",
+    "src/rest2_rna_ions_v1/run.py": "25fc9e940f4e6ce094ff95f7da38e0668207d1d8bb06e119cb31b6df7b64e15f",
+    "src/rest2_rna_ions_v1/tempering.py": "0653d3e45e203c4b39fe9a9542c6907aaaf72dec33856cfd3ec4699824a6d480",
+    "src/stationary_AB_packing_v2/atomic_replace.py": "5c498ccd047927863520df0c4f5994eacab612a982cc4d02ac8447bbf03ec800",
+    "src/stationary_AB_sources_v1/prepared_v2/manifest.json": "26192238f72effbdfe794b5e85a620e050346891b2e73d74739088a483f18fd9",
+    "src/stationary_AB_sources_v1/prepared_v2/models/chiND_transfer/system.xml": "fcb480d9a2c9a8d006b0657f698a7a8a0adb20f0ba2005ec64c6e4cfd1a91952",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/A/box_nm.npy": "2b6019cb92e3348933299a3ef3c4f0eb6635cc5ac36c3b2e3426eb4526e3656d",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/A/positions.npy": "ec2b387c65a20f869ce64ba6c2c18922b5900949114a88619e036f4fa0c3de3f",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/H_D/source_100ps_full.npz": "3612fe04de34f865858d1b5d418ba9d274326fcd3d28401f10d84fd6492d7ce6",
+    "src/stationary_AB_sources_v1/prepared_v2/sources/H_L/source_100ps_full.npz": "569c8e55db1bfc605f26e764af1f9e9a5396ba82b8332948ce025e2fa2cf97a6",
+    "src/stationary_AB_sources_v1/prepared_v2/topology.pdb": "558199717fb3b29d74885a7333d9b2941ccdb686c5336f47e53c1c9c08326eb7",
+    "src/stationary_packing_bias_v1/packing.py": "ea225adabac4cabccc305c7ffa07cdda47601cd189c3fb3788e3d35bd688955e",
+    "src/substate_methods/boundary.py": "828b04b13c83ae51497ff8baa4161e21fbe25516b39f53a9dae8b0ea8049fc06",
+    "src/v7_d57_wall_ablation_device_v2/actual_diagnostic_v1/arm_01/context_metadata.json": "c375ef2dae69f4182c5a4446d0f175982398f967ff7c8da711cf5fa16f6be36f"
+  },
+  "status": "COMPLETE_FIXED_TWO_NETWORK_REST2_RNA_IONS_FEASIBILITY"
+}

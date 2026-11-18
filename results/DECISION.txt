@@ -1,0 +1,27 @@
+Completed REST2 campaign: decision
+2026-11-18 UTC / 2026-11-17 local
+
+Recommendation: conclude this fixed campaign. Do not extend it unchanged or begin the four-endpoint chemistry/site production study now. The result is encouraging as partial structural access, but insufficient for the molecular claim. More simulation might eventually resolve the problem; these results supply neither a defensible duration nor evidence that another long allocation is the best next use of the computer.
+
+What was achieved
+
+Both 14-resident networks completed their fixed protocol: 61.6 ns aggregate, 123,200 saved frames including preparation and 52,000 exchange attempts. The B-history network now has 82 all-label sampled A runs spanning at least 10 ps, compared with zero under the preceding packing protocol. Both histories show reciprocal raw A/B passages. This is concrete access progress. Those runs are correlated, involve auxiliary Hamiltonians and do not measure physical transition rates or establish method superiority in a controlled comparison.
+
+Why the inference gate failed
+
+- A-start network N1: reference observations contain A=3,744 and B=0 of 4,000. B was reached at auxiliary labels: 1,208 all-label frames. However, 99.9838% of its within-B normalized reference-target weight rests on one frame; its Kish weight count is 1.000324. Thus zero direct-reference B does NOT mean zero all-label support. The actual reweighted support is too concentrated to rescue an equilibrium result.
+- B-start network N2: reference observations contain A=1,144 and B=1,276 of 4,000. Reference B falls from 1,227 in the first half to 49 in the second. This pronounced drift and the disagreement with N1 prevent treating either history as a stationary replicate. N2 may be relaxing toward an A-dominated ensemble, or relevant barriers may remain unresolved; the finite record does not decide between these explanations.
+
+These are descriptive counts, not independent samples or population estimates. Neither a connected numerical overlap graph nor pooling the two histories fixes the missing reference support. No zero-event confidence bound, equilibrium A:B odds, methylation effect, folding-stability explanation or publication-ready mechanism follows.
+
+What is missing, and what could reopen the work
+
+The immediate missing result is reproducible reference-ensemble support for the original A/B regions and their distinct hidden geometries, without dependence on one history, one time block or essentially one reweighted B frame. This is a sampling prerequisite at one chemistry; the already-written four-endpoint claim and uncertainty designs remain conditional on it.
+
+A different next long allocation would need a concrete change addressing the observed failure to return auxiliary B exploration to usable reference support. Before production, its proponent must specify the changed sampling mechanism, preserve the exact physical reference and original regional targets, and pass a separately bounded access test from opposing histories. That test must examine repeated reference-region contributions, hidden-geometry/time-block agreement and weight concentration together. Label exchange alone is not its success criterion. No such successful alternative is presently demonstrated, so no new long allocation is justified by this assessment. A longer runtime, more copies of the same unresolved protocol, or changing chemistry before fixing access does not meet this prerequisite.
+
+Stopping boundary
+
+Finish the already-committed supplement/figure checks and issue the concise campaign assessment; they cannot turn the primary sampling failure into equilibrium evidence. Archive this run as a completed, informative feasibility result. Keep the molecular hypothesis unresolved and retain every unfavorable history. Do not automatically extend, narrow B to an easy subset, pool away drift or open another sequence of exploratory parameter screens. Reopen only for a materially different, reviewable proposal with a finite test and stopping rule, or new independent evidence that changes the scientific question. If such a bounded test again leaves reference-weight collapse or history dependence, stop that proposal before chemistry production. This closes the present allocation, not a claim that the underlying biology is impossible to study.
+
+Evidence read: research/rest2_rna_ions_assessment_20261118/primary_evidence.json, SHA256 58799c06c344acd71bc7ede2c153d79735aa085ecba38b5bd722d887674203f0; underlying complete analysis SHA256 811f2ebde73689850edab846c184614f27acc3a45b8bc4578417bc7fcb45c0d3. Both hashes verified. Existing prospective chemistry and uncertainty designs were consulted; no new molecular analysis, Context, test, benchmark, literature search, allocation or frozen-file edit was performed.

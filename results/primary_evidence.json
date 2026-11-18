@@ -1,0 +1,1494 @@
+{
+  "status": "PRIMARY_ASSESSMENT_COMPLETE_SUPPLEMENT_AND_FIGURE_QA_PENDING",
+  "created_utc": "2026-11-18T03:13:26.910878+00:00",
+  "source_analysis": "src/rest2_rna_ions_v1/analysis_actual_v1/analysis.json",
+  "source_analysis_sha256": "811f2ebde73689850edab846c184614f27acc3a45b8bc4578417bc7fcb45c0d3",
+  "counts": {
+    "networks": 2,
+    "residents": 28,
+    "all_frames": 123200,
+    "preparation_frames": 11200,
+    "stationary_frames": 112000,
+    "exchange_attempts": 52000
+  },
+  "source_hashes": {
+    "src/rest2_rna_ions_v1/analysis_actual_v1/network_01_diagnostics.json": "012f0f2799c4eec92bc518d6cf69ca0214bc0ad2aff41540cbbb507c5e52ec86",
+    "src/rest2_rna_ions_v1/analysis_actual_v1/network_02_diagnostics.json": "12f904d31c2dc83dae1049f62f41c75624c5abe8dc5752348d501c10349f0047"
+  },
+  "networks": [
+    {
+      "network_id": 1,
+      "source_history": "All residents initialized from A",
+      "all_label_frames": 56000,
+      "all_label_flags": {
+        "original_A": 37208,
+        "original_B": 1208,
+        "core_intact": 52650,
+        "donor": 431,
+        "inside_C": 189,
+        "G8_0to120": 53775,
+        "core_unassigned": 14234
+      },
+      "reference_frames": 4000,
+      "reference_flags": {
+        "original_A": 3744,
+        "original_B": 0,
+        "core_intact": 3967,
+        "donor": 0,
+        "inside_C": 0,
+        "G8_0to120": 4000,
+        "core_unassigned": 223
+      },
+      "raw_passages": {
+        "A_to_B": 40,
+        "B_to_A": 36
+      },
+      "core_safe_passages": {
+        "A_to_B": 16,
+        "B_to_A": 19
+      },
+      "reciprocal_residents": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "qualifying_all_label_run_counts": {
+        "A": 431,
+        "B": 4
+      },
+      "exchange_attempts": 26000,
+      "exchange_accepted": 1095,
+      "normalizer_f14": 7746.043022670347,
+      "overlap_spectral_gap": 0.0052589028797358495,
+      "region_concentration": {
+        "A": {
+          "n": 37208,
+          "effective_weight_count": 4095.119931808398,
+          "maximum_normalized_weight": 0.00026660437684462683,
+          "normalized_weight_concentration_by_resident": [
+            0.21598057980046206,
+            0.021553764965043472,
+            0.2042602003137331,
+            0.25747679567926535,
+            5.803154766129685e-07,
+            6.575313633969212e-08,
+            9.053972696018203e-60,
+            0.009636052046254645,
+            1.529981947728168e-11,
+            0.03249065400949725,
+            3.663938623468057e-49,
+            5.791906856937214e-189,
+            0.11570364752118129,
+            0.1428976595806511
+          ]
+        },
+        "B": {
+          "n": 1208,
+          "effective_weight_count": 1.000324031624246,
+          "maximum_normalized_weight": 0.9998380123711478,
+          "normalized_weight_concentration_by_resident": [
+            0.0,
+            8.835177636138332e-49,
+            6.728757170130028e-51,
+            0.0,
+            6.911097205431926e-114,
+            1.1861519920305382e-38,
+            7.32576326986994e-139,
+            1.4694084025888101e-27,
+            0.0,
+            1.2365303434291778e-263,
+            1.0000000000000024,
+            5.3528354001406814e-195,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "reference_fixed_halves": [
+        {
+          "original_A": 1848,
+          "original_B": 0,
+          "core_intact": 1984,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 2000,
+          "core_unassigned": 136
+        },
+        {
+          "original_A": 1896,
+          "original_B": 0,
+          "core_intact": 1983,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 2000,
+          "core_unassigned": 87
+        }
+      ],
+      "reference_fixed_blocks": [
+        {
+          "original_A": 481,
+          "original_B": 0,
+          "core_intact": 497,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 16
+        },
+        {
+          "original_A": 492,
+          "original_B": 0,
+          "core_intact": 500,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 8
+        },
+        {
+          "original_A": 469,
+          "original_B": 0,
+          "core_intact": 498,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 29
+        },
+        {
+          "original_A": 406,
+          "original_B": 0,
+          "core_intact": 489,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 83
+        },
+        {
+          "original_A": 468,
+          "original_B": 0,
+          "core_intact": 489,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 21
+        },
+        {
+          "original_A": 450,
+          "original_B": 0,
+          "core_intact": 500,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 50
+        },
+        {
+          "original_A": 483,
+          "original_B": 0,
+          "core_intact": 499,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 16
+        },
+        {
+          "original_A": 495,
+          "original_B": 0,
+          "core_intact": 495,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 0
+        }
+      ],
+      "reference_geometry": {
+        "n": 4000,
+        "angles": {
+          "nu05": {
+            "mean_direction_deg": 0.8484544113945439,
+            "resultant_length": 0.9920744939479901
+          },
+          "nu15": {
+            "mean_direction_deg": -24.34592725902865,
+            "resultant_length": 0.9936329448699979
+          },
+          "nu25": {
+            "mean_direction_deg": 37.611634853458455,
+            "resultant_length": 0.9958447625710046
+          },
+          "nu35": {
+            "mean_direction_deg": -37.0659441641563,
+            "resultant_length": 0.9964183578518507
+          },
+          "nu45": {
+            "mean_direction_deg": 23.119789327038404,
+            "resultant_length": 0.9939116965050623
+          },
+          "epsilon4": {
+            "mean_direction_deg": -146.81012388950353,
+            "resultant_length": 0.9804426805287175
+          },
+          "zeta4": {
+            "mean_direction_deg": -69.86916412847656,
+            "resultant_length": 0.9887237478991672
+          },
+          "alpha5": {
+            "mean_direction_deg": -72.42855552906073,
+            "resultant_length": 0.9782446853093788
+          },
+          "gamma5": {
+            "mean_direction_deg": 65.17032366377875,
+            "resultant_length": 0.9829286730021745
+          },
+          "delta5": {
+            "mean_direction_deg": 77.46204393414293,
+            "resultant_length": 0.9945244750739127
+          },
+          "chi5": {
+            "mean_direction_deg": -159.2632769174621,
+            "resultant_length": 0.9895815860388012
+          },
+          "chi8": {
+            "mean_direction_deg": 56.953176054415984,
+            "resultant_length": 0.956966814497234
+          }
+        },
+        "scalars": {
+          "q_nm": {
+            "mean": 0.6521227141945951,
+            "minimum": 0.3930007573382548,
+            "maximum": 0.9228076886054422,
+            "percentiles5_50_95": [
+              0.5178259333622773,
+              0.6499200036001027,
+              0.8047874594475534
+            ]
+          },
+          "d57_nm": {
+            "mean": 0.44049252747383233,
+            "minimum": 0.34671752448578763,
+            "maximum": 0.6604249585396791,
+            "percentiles5_50_95": [
+              0.3821816122594264,
+              0.4387279076838691,
+              0.5040754759968121
+            ]
+          },
+          "d58_nm": {
+            "mean": 0.6809292371791557,
+            "minimum": 0.6119456111352016,
+            "maximum": 1.11910743154154,
+            "percentiles5_50_95": [
+              0.6524060850540359,
+              0.6744625349740576,
+              0.7233739954829801
+            ]
+          },
+          "C4_Psi5_normal_angle_deg": {
+            "mean": 13.805090985107597,
+            "minimum": 0.08522179478886961,
+            "maximum": 42.56942519760536,
+            "percentiles5_50_95": [
+              4.658364905053073,
+              13.382728448279133,
+              24.16634391548578
+            ]
+          },
+          "C4_Psi5_offset_nm": {
+            "mean": 0.1846922322991868,
+            "minimum": 0.025327335582479914,
+            "maximum": 0.4420263429149306,
+            "percentiles5_50_95": [
+              0.10238057038734807,
+              0.17825643657225876,
+              0.29277261362516493
+            ]
+          },
+          "sugar_a_deg": {
+            "mean": 37.87362426120787,
+            "minimum": -1.6677212605299596,
+            "maximum": 52.02670024059206,
+            "percentiles5_50_95": [
+              28.41163990728728,
+              38.42510755685748,
+              45.345657730853155
+            ]
+          },
+          "sugar_b_deg": {
+            "mean": 11.468615799685063,
+            "minimum": -11.540435406279478,
+            "maximum": 40.6199393762923,
+            "percentiles5_50_95": [
+              0.901435511341207,
+              11.28972950417191,
+              23.174958355339804
+            ]
+          },
+          "sugar_amplitude_deg": {
+            "mean": 40.223056740144386,
+            "minimum": 13.078058148904638,
+            "maximum": 53.8656171528134,
+            "percentiles5_50_95": [
+              32.159745726235016,
+              40.51211757175929,
+              47.16834568555698
+            ]
+          },
+          "sugar_fit_rms_deg": {
+            "mean": 0.6019886808527,
+            "minimum": 0.01746683662035713,
+            "maximum": 1.872614441510279,
+            "percentiles5_50_95": [
+              0.20547853757871903,
+              0.5740921804774852,
+              1.106470780201582
+            ]
+          },
+          "DA_nm": {
+            "mean": 0.6521227141945951,
+            "minimum": 0.3930007573382548,
+            "maximum": 0.9228076886054422,
+            "percentiles5_50_95": [
+              0.5178259333622773,
+              0.6499200036001027,
+              0.8047874594475534
+            ]
+          },
+          "HA_nm": {
+            "mean": 0.5654354932065219,
+            "minimum": 0.34053973293779916,
+            "maximum": 0.8625984060665478,
+            "percentiles5_50_95": [
+              0.4234570646818702,
+              0.5632600101790658,
+              0.7266237838423264
+            ]
+          },
+          "DHA_deg": {
+            "mean": 147.81552629018324,
+            "minimum": 96.24832116258763,
+            "maximum": 178.2570882434247,
+            "percentiles5_50_95": [
+              127.24217240335118,
+              147.87021947787787,
+              167.77324345216806
+            ]
+          },
+          "HN1_A3H3prime_nm": {
+            "mean": 0.6656105833846634,
+            "minimum": 0.4713482259316531,
+            "maximum": 0.9059219272296231,
+            "percentiles5_50_95": [
+              0.5477477511836243,
+              0.6616980857350984,
+              0.7910495842749016
+            ]
+          },
+          "C_contact_nm": {
+            "mean": 0.663677195675151,
+            "minimum": 0.3621989810550618,
+            "maximum": 0.9367038450793413,
+            "percentiles5_50_95": [
+              0.5461200431950417,
+              0.6527179984785868,
+              0.8111105465377357
+            ]
+          },
+          "C4_Psi5_centroid_nm": {
+            "mean": 0.4005128464966384,
+            "minimum": 0.3321843144665499,
+            "maximum": 0.5642869049009446,
+            "percentiles5_50_95": [
+              0.35974861963481436,
+              0.39564014027160604,
+              0.4567690504105559
+            ]
+          },
+          "C4_Psi5_plane_height_nm": {
+            "mean": 0.3515636386269983,
+            "minimum": 0.2263195589704649,
+            "maximum": 0.47551767546762447,
+            "percentiles5_50_95": [
+              0.32306164380420194,
+              0.3502073713220539,
+              0.384381780936198
+            ]
+          },
+          "stem_10N3_3N1": {
+            "mean": 0.2971611971283522,
+            "minimum": 0.268122461742876,
+            "maximum": 0.38415044443542024,
+            "percentiles5_50_95": [
+              0.28012272885284684,
+              0.29527212993381025,
+              0.3196862893459567
+            ]
+          },
+          "stem_3N6_10O4": {
+            "mean": 0.3009968722501885,
+            "minimum": 0.2583532976404722,
+            "maximum": 0.508125981633532,
+            "percentiles5_50_95": [
+              0.27415233215807877,
+              0.29588192141668346,
+              0.3434211545642279
+            ]
+          },
+          "stem_9N1_4N3": {
+            "mean": 0.294627961945803,
+            "minimum": 0.2678500939616812,
+            "maximum": 0.3528735730655583,
+            "percentiles5_50_95": [
+              0.2812404816901341,
+              0.2937760398149179,
+              0.31051677993617344
+            ]
+          },
+          "stem_4N4_9O6": {
+            "mean": 0.2920152001374546,
+            "minimum": 0.25909302357763914,
+            "maximum": 0.43862011898476705,
+            "percentiles5_50_95": [
+              0.2728268899144015,
+              0.2899738193719279,
+              0.31892817828653286
+            ]
+          },
+          "stem_9N2_4O2": {
+            "mean": 0.28692902831266076,
+            "minimum": 0.2596121710449123,
+            "maximum": 0.37077141797824936,
+            "percentiles5_50_95": [
+              0.2701055793222509,
+              0.2856141332651917,
+              0.30830725664752995
+            ]
+          }
+        },
+        "flag_counts": {
+          "original_A": 3744,
+          "original_B": 0,
+          "core_intact": 3967,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 4000,
+          "core_unassigned": 223
+        },
+        "ion_geometry": {
+          "nearest_Na_RNA_heavy_nm": {
+            "mean": 0.2237069848448856,
+            "minimum": 0.20473399698625624,
+            "maximum": 0.28801716082092627,
+            "percentiles5_50_95": [
+              0.2136185853476975,
+              0.22260104621526888,
+              0.23691565692769917
+            ]
+          },
+          "nearest_Cl_RNA_heavy_nm": {
+            "mean": 0.4198141743160723,
+            "minimum": 0.28572410613076626,
+            "maximum": 0.6711795342808664,
+            "percentiles5_50_95": [
+              0.32494506113885563,
+              0.4187602440597741,
+              0.518034870032026
+            ]
+          },
+          "minimum_Na_Cl_nm": {
+            "mean": 0.26355145319109363,
+            "minimum": 0.24206208669381302,
+            "maximum": 0.4372359451876472,
+            "percentiles5_50_95": [
+              0.2533608719388739,
+              0.26242525300460845,
+              0.27618084527972464
+            ]
+          },
+          "Na_within_0_4nm_RNA_count": {
+            "mean": 6.62025,
+            "minimum": 1.0,
+            "maximum": 15.0,
+            "percentiles5_50_95": [
+              3.0,
+              7.0,
+              10.0
+            ]
+          },
+          "Na_within_0_6nm_RNA_count": {
+            "mean": 14.2005,
+            "minimum": 6.0,
+            "maximum": 20.0,
+            "percentiles5_50_95": [
+              11.0,
+              14.0,
+              17.0
+            ]
+          },
+          "Cl_within_0_4nm_RNA_count": {
+            "mean": 0.439,
+            "minimum": 0.0,
+            "maximum": 5.0,
+            "percentiles5_50_95": [
+              0.0,
+              0.0,
+              2.0
+            ]
+          },
+          "Cl_within_0_6nm_RNA_count": {
+            "mean": 3.85875,
+            "minimum": 0.0,
+            "maximum": 9.0,
+            "percentiles5_50_95": [
+              1.0,
+              4.0,
+              7.0
+            ]
+          },
+          "Na_with_Cl_neighbor_0_35nm_count": {
+            "mean": 5.325,
+            "minimum": 0.0,
+            "maximum": 13.0,
+            "percentiles5_50_95": [
+              2.0,
+              5.0,
+              9.0
+            ]
+          },
+          "Cl_with_Na_neighbor_0_35nm_count": {
+            "mean": 5.41225,
+            "minimum": 0.0,
+            "maximum": 11.0,
+            "percentiles5_50_95": [
+              2.0,
+              6.0,
+              9.0
+            ]
+          }
+        },
+        "base_planarity": {
+          "base_01_planarity_rms_nm": {
+            "mean": 0.005059767142602409,
+            "minimum": 0.0006168031595918329,
+            "maximum": 0.012977894584782483,
+            "percentiles5_50_95": [
+              0.0024873288472589865,
+              0.004886404703665821,
+              0.00822511238364632
+            ]
+          },
+          "base_02_planarity_rms_nm": {
+            "mean": 0.004856526149702667,
+            "minimum": 0.0005919307801403388,
+            "maximum": 0.013077176765107239,
+            "percentiles5_50_95": [
+              0.0023846263922824846,
+              0.004684674911439861,
+              0.007908305306948119
+            ]
+          },
+          "base_03_planarity_rms_nm": {
+            "mean": 0.004578932157549963,
+            "minimum": 0.000540060798593296,
+            "maximum": 0.01190097427867662,
+            "percentiles5_50_95": [
+              0.002218030067431269,
+              0.004363999406992598,
+              0.007658025714978603
+            ]
+          },
+          "base_04_planarity_rms_nm": {
+            "mean": 0.0031667185315815065,
+            "minimum": 0.0002761197637853488,
+            "maximum": 0.011742010850290554,
+            "percentiles5_50_95": [
+              0.0010864439172612018,
+              0.0030215006384265884,
+              0.005762719071304623
+            ]
+          },
+          "base_05_planarity_rms_nm": {
+            "mean": 0.0034152568132132855,
+            "minimum": 0.00022192359898128662,
+            "maximum": 0.009895819685855971,
+            "percentiles5_50_95": [
+              0.0012146076267832951,
+              0.00323719195418658,
+              0.00625418692391895
+            ]
+          },
+          "base_06_planarity_rms_nm": {
+            "mean": 0.003651443840922037,
+            "minimum": 0.00023671404308803155,
+            "maximum": 0.011142406844209923,
+            "percentiles5_50_95": [
+              0.0012475763991711803,
+              0.0034819473120839034,
+              0.006699216464041829
+            ]
+          },
+          "base_07_planarity_rms_nm": {
+            "mean": 0.003228128003444921,
+            "minimum": 0.0001606434552939027,
+            "maximum": 0.009850558673575788,
+            "percentiles5_50_95": [
+              0.001172200754361128,
+              0.0030558848208972504,
+              0.005893512691738009
+            ]
+          },
+          "base_08_planarity_rms_nm": {
+            "mean": 0.005203847713217315,
+            "minimum": 0.0008300316111082242,
+            "maximum": 0.012513501604654973,
+            "percentiles5_50_95": [
+              0.0025648805161595065,
+              0.005026050831308799,
+              0.008661505982113788
+            ]
+          },
+          "base_09_planarity_rms_nm": {
+            "mean": 0.005059951291658205,
+            "minimum": 0.0008950667915867123,
+            "maximum": 0.014035780706770279,
+            "percentiles5_50_95": [
+              0.0024730230441263436,
+              0.004898240724846518,
+              0.008197100916673134
+            ]
+          },
+          "base_10_planarity_rms_nm": {
+            "mean": 0.00354955983879113,
+            "minimum": 0.00020364481015073467,
+            "maximum": 0.009807028339355404,
+            "percentiles5_50_95": [
+              0.0013342464348775709,
+              0.003381600699536409,
+              0.006408392278182254
+            ]
+          },
+          "base_11_planarity_rms_nm": {
+            "mean": 0.003257451177879579,
+            "minimum": 0.0001441319197167922,
+            "maximum": 0.011141109148844669,
+            "percentiles5_50_95": [
+              0.0011527374093828412,
+              0.0030635899011589576,
+              0.005978110949526987
+            ]
+          },
+          "base_12_planarity_rms_nm": {
+            "mean": 0.003181811908433952,
+            "minimum": 0.00013315260178758395,
+            "maximum": 0.009675311629937547,
+            "percentiles5_50_95": [
+              0.0011095966079277767,
+              0.0030235301546823364,
+              0.0057696518874691075
+            ]
+          },
+          "maximum_base_planarity_rms_nm": {
+            "mean": 0.007368806473384267,
+            "minimum": 0.0038759466738990133,
+            "maximum": 0.014035780706770279,
+            "percentiles5_50_95": [
+              0.005438742810275408,
+              0.007197073258809647,
+              0.009944969455464744
+            ]
+          }
+        }
+      },
+      "all_label_maximum_base_planarity": {
+        "mean": 0.008706841785379648,
+        "minimum": 0.0038759466738990133,
+        "maximum": 0.02074372608890256,
+        "percentiles5_50_95": [
+          0.006066065899873622,
+          0.008476547727188347,
+          0.012131986772725707
+        ]
+      },
+      "block_support": {
+        "A": {
+          "all_labels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "B": {
+          "all_labels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference": []
+        }
+      }
+    },
+    {
+      "network_id": 2,
+      "source_history": "Odd H_D/even H_L residents",
+      "all_label_frames": 56000,
+      "all_label_flags": {
+        "original_A": 7778,
+        "original_B": 17631,
+        "core_intact": 49272,
+        "donor": 13288,
+        "inside_C": 823,
+        "G8_0to120": 31035,
+        "core_unassigned": 23863
+      },
+      "reference_frames": 4000,
+      "reference_flags": {
+        "original_A": 1144,
+        "original_B": 1276,
+        "core_intact": 3988,
+        "donor": 1385,
+        "inside_C": 0,
+        "G8_0to120": 3444,
+        "core_unassigned": 1568
+      },
+      "raw_passages": {
+        "A_to_B": 23,
+        "B_to_A": 25
+      },
+      "core_safe_passages": {
+        "A_to_B": 12,
+        "B_to_A": 13
+      },
+      "reciprocal_residents": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13
+      ],
+      "qualifying_all_label_run_counts": {
+        "A": 82,
+        "B": 194
+      },
+      "exchange_attempts": 26000,
+      "exchange_accepted": 1076,
+      "normalizer_f14": 7741.76897167589,
+      "overlap_spectral_gap": 0.0052539702301308555,
+      "region_concentration": {
+        "A": {
+          "n": 7778,
+          "effective_weight_count": 1223.4150558641215,
+          "maximum_normalized_weight": 0.0008853504227621586,
+          "normalized_weight_concentration_by_resident": [
+            0.0,
+            0.0,
+            1.7914168899943696e-09,
+            0.0,
+            2.7521429971241914e-71,
+            5.678065934036118e-44,
+            9.710658522711694e-15,
+            1.9935954050677974e-235,
+            0.0,
+            0.0,
+            0.8043768968844108,
+            3.793746936810077e-260,
+            0.19562310132416177,
+            0.0
+          ]
+        },
+        "B": {
+          "n": 17631,
+          "effective_weight_count": 1332.9467272094755,
+          "maximum_normalized_weight": 0.0008048834462544692,
+          "normalized_weight_concentration_by_resident": [
+            0.14291387239914127,
+            0.0009451800041043937,
+            0.7279184819207573,
+            3.3432135425984867e-09,
+            0.08774959800032231,
+            1.2866345500217112e-65,
+            7.665646285331904e-07,
+            3.9847027494187724e-54,
+            0.04047209776783054,
+            1.1194435255325813e-124,
+            3.740114000380515e-59,
+            8.882510883073008e-191,
+            1.484767050313077e-15,
+            3.2086385310394454e-153
+          ]
+        }
+      },
+      "reference_fixed_halves": [
+        {
+          "original_A": 285,
+          "original_B": 1227,
+          "core_intact": 1994,
+          "donor": 1385,
+          "inside_C": 0,
+          "G8_0to120": 1692,
+          "core_unassigned": 482
+        },
+        {
+          "original_A": 859,
+          "original_B": 49,
+          "core_intact": 1994,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 1752,
+          "core_unassigned": 1086
+        }
+      ],
+      "reference_fixed_blocks": [
+        {
+          "original_A": 0,
+          "original_B": 323,
+          "core_intact": 498,
+          "donor": 494,
+          "inside_C": 0,
+          "G8_0to120": 496,
+          "core_unassigned": 175
+        },
+        {
+          "original_A": 8,
+          "original_B": 282,
+          "core_intact": 499,
+          "donor": 277,
+          "inside_C": 0,
+          "G8_0to120": 294,
+          "core_unassigned": 209
+        },
+        {
+          "original_A": 80,
+          "original_B": 322,
+          "core_intact": 498,
+          "donor": 320,
+          "inside_C": 0,
+          "G8_0to120": 402,
+          "core_unassigned": 96
+        },
+        {
+          "original_A": 197,
+          "original_B": 300,
+          "core_intact": 499,
+          "donor": 294,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 2
+        },
+        {
+          "original_A": 156,
+          "original_B": 35,
+          "core_intact": 500,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 500,
+          "core_unassigned": 309
+        },
+        {
+          "original_A": 0,
+          "original_B": 13,
+          "core_intact": 500,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 444,
+          "core_unassigned": 487
+        },
+        {
+          "original_A": 312,
+          "original_B": 0,
+          "core_intact": 494,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 376,
+          "core_unassigned": 182
+        },
+        {
+          "original_A": 391,
+          "original_B": 1,
+          "core_intact": 500,
+          "donor": 0,
+          "inside_C": 0,
+          "G8_0to120": 432,
+          "core_unassigned": 108
+        }
+      ],
+      "reference_geometry": {
+        "n": 4000,
+        "angles": {
+          "nu05": {
+            "mean_direction_deg": -11.316549106740647,
+            "resultant_length": 0.9551571043845611
+          },
+          "nu15": {
+            "mean_direction_deg": -2.9720871117993943,
+            "resultant_length": 0.8755928853678322
+          },
+          "nu25": {
+            "mean_direction_deg": 15.029059395054315,
+            "resultant_length": 0.858974677398367
+          },
+          "nu35": {
+            "mean_direction_deg": -20.942381364157004,
+            "resultant_length": 0.9247672507673078
+          },
+          "nu45": {
+            "mean_direction_deg": 20.428487768706287,
+            "resultant_length": 0.9875239023000899
+          },
+          "epsilon4": {
+            "mean_direction_deg": -143.41216354473002,
+            "resultant_length": 0.9434988985928519
+          },
+          "zeta4": {
+            "mean_direction_deg": -61.860758197814285,
+            "resultant_length": 0.9130432386569415
+          },
+          "alpha5": {
+            "mean_direction_deg": -73.17431428051366,
+            "resultant_length": 0.9268361990008283
+          },
+          "gamma5": {
+            "mean_direction_deg": 71.12443304459838,
+            "resultant_length": 0.9588438873586353
+          },
+          "delta5": {
+            "mean_direction_deg": 97.55993098489562,
+            "resultant_length": 0.9029669145694451
+          },
+          "chi5": {
+            "mean_direction_deg": -156.30010274492403,
+            "resultant_length": 0.975347428002503
+          },
+          "chi8": {
+            "mean_direction_deg": 63.43525130628291,
+            "resultant_length": 0.7349875806349904
+          }
+        },
+        "scalars": {
+          "q_nm": {
+            "mean": 0.5294660318446596,
+            "minimum": 0.25177292617095987,
+            "maximum": 1.0014443429955855,
+            "percentiles5_50_95": [
+              0.27220453824474744,
+              0.5804366014007906,
+              0.8027129961739159
+            ]
+          },
+          "d57_nm": {
+            "mean": 0.6715430479711179,
+            "minimum": 0.3539011993734177,
+            "maximum": 1.118080293027331,
+            "percentiles5_50_95": [
+              0.4007608266121273,
+              0.7196138376644519,
+              0.9607432116180779
+            ]
+          },
+          "d58_nm": {
+            "mean": 0.9143994074940336,
+            "minimum": 0.5790306019671742,
+            "maximum": 1.8310242989090726,
+            "percentiles5_50_95": [
+              0.6522767410949203,
+              0.834578739395629,
+              1.64492311211816
+            ]
+          },
+          "C4_Psi5_normal_angle_deg": {
+            "mean": 19.911638431177458,
+            "minimum": 0.25134849510717455,
+            "maximum": 53.470397149761524,
+            "percentiles5_50_95": [
+              5.438642855511991,
+              18.10084989456474,
+              38.48602414326256
+            ]
+          },
+          "C4_Psi5_offset_nm": {
+            "mean": 0.2177043320917079,
+            "minimum": 0.04638247041814581,
+            "maximum": 0.4191412456253662,
+            "percentiles5_50_95": [
+              0.11487557195831519,
+              0.21376571859889718,
+              0.3287135697769181
+            ]
+          },
+          "sugar_a_deg": {
+            "mean": 14.033476381093694,
+            "minimum": -47.45576332732827,
+            "maximum": 51.8504371705954,
+            "percentiles5_50_95": [
+              -35.27571415837652,
+              33.078306517512736,
+              43.149972062858765
+            ]
+          },
+          "sugar_b_deg": {
+            "mean": 16.42498395222677,
+            "minimum": -11.168259300108094,
+            "maximum": 49.15635745060072,
+            "percentiles5_50_95": [
+              1.7003688973343132,
+              15.18722191459949,
+              34.66376688594273
+            ]
+          },
+          "sugar_amplitude_deg": {
+            "mean": 38.98604360421046,
+            "minimum": 16.749764738135923,
+            "maximum": 54.24018217651918,
+            "percentiles5_50_95": [
+              30.591733226379212,
+              39.25613684912285,
+              46.48519350011494
+            ]
+          },
+          "sugar_fit_rms_deg": {
+            "mean": 0.6354962485740986,
+            "minimum": 0.029756868936959856,
+            "maximum": 2.064346296910424,
+            "percentiles5_50_95": [
+              0.21962912303785598,
+              0.5942117803985328,
+              1.1746657417639113
+            ]
+          },
+          "DA_nm": {
+            "mean": 0.5294660318446596,
+            "minimum": 0.25177292617095987,
+            "maximum": 1.0014443429955855,
+            "percentiles5_50_95": [
+              0.27220453824474744,
+              0.5804366014007906,
+              0.8027129961739159
+            ]
+          },
+          "HA_nm": {
+            "mean": 0.4396248695629018,
+            "minimum": 0.16002452972503536,
+            "maximum": 0.939750892572762,
+            "percentiles5_50_95": [
+              0.17292856284540664,
+              0.48882534498182295,
+              0.7260063005064473
+            ]
+          },
+          "DHA_deg": {
+            "mean": 152.23497388016517,
+            "minimum": 96.76755050048936,
+            "maximum": 179.70546961309444,
+            "percentiles5_50_95": [
+              126.54107910680268,
+              153.6061422019095,
+              173.31123023469604
+            ]
+          },
+          "HN1_A3H3prime_nm": {
+            "mean": 0.5486702621839179,
+            "minimum": 0.21799844442306812,
+            "maximum": 0.959871352175256,
+            "percentiles5_50_95": [
+              0.2715758079138893,
+              0.6123542933225673,
+              0.7946818980591295
+            ]
+          },
+          "C_contact_nm": {
+            "mean": 0.5835196801806587,
+            "minimum": 0.2737064451592781,
+            "maximum": 1.0207029153102334,
+            "percentiles5_50_95": [
+              0.3586120352723385,
+              0.5906093833015016,
+              0.7857966554926704
+            ]
+          },
+          "C4_Psi5_centroid_nm": {
+            "mean": 0.40958860936811275,
+            "minimum": 0.33392818360620846,
+            "maximum": 0.5365580579149771,
+            "percentiles5_50_95": [
+              0.36430898118755634,
+              0.40707421380313225,
+              0.4635058311739371
+            ]
+          },
+          "C4_Psi5_plane_height_nm": {
+            "mean": 0.3409677248175863,
+            "minimum": 0.26760215069053406,
+            "maximum": 0.43954227463211626,
+            "percentiles5_50_95": [
+              0.30260118989510043,
+              0.34115529066028605,
+              0.37996078973819286
+            ]
+          },
+          "stem_10N3_3N1": {
+            "mean": 0.2973800488767412,
+            "minimum": 0.26780838385699735,
+            "maximum": 0.37350465283545553,
+            "percentiles5_50_95": [
+              0.27972864061498803,
+              0.2957606275329083,
+              0.32024560360517973
+            ]
+          },
+          "stem_3N6_10O4": {
+            "mean": 0.3011612516397494,
+            "minimum": 0.2574089044211442,
+            "maximum": 0.4506971722452249,
+            "percentiles5_50_95": [
+              0.2745387095836175,
+              0.29658770566357595,
+              0.34293419158403043
+            ]
+          },
+          "stem_9N1_4N3": {
+            "mean": 0.29494571221898824,
+            "minimum": 0.26927949766721565,
+            "maximum": 0.36391548426024667,
+            "percentiles5_50_95": [
+              0.28205913705530133,
+              0.29431198370044115,
+              0.31049040766725994
+            ]
+          },
+          "stem_4N4_9O6": {
+            "mean": 0.2941362420829458,
+            "minimum": 0.25919564799429545,
+            "maximum": 0.44822910076505623,
+            "percentiles5_50_95": [
+              0.273805046564859,
+              0.2917942027713608,
+              0.3212259653458176
+            ]
+          },
+          "stem_9N2_4O2": {
+            "mean": 0.28585775139682607,
+            "minimum": 0.25597454768164507,
+            "maximum": 0.36183282660388205,
+            "percentiles5_50_95": [
+              0.26943464236857617,
+              0.2843810665314491,
+              0.3077790753069443
+            ]
+          }
+        },
+        "flag_counts": {
+          "original_A": 1144,
+          "original_B": 1276,
+          "core_intact": 3988,
+          "donor": 1385,
+          "inside_C": 0,
+          "G8_0to120": 3444,
+          "core_unassigned": 1568
+        },
+        "ion_geometry": {
+          "nearest_Na_RNA_heavy_nm": {
+            "mean": 0.2215110281429401,
+            "minimum": 0.20196034858601533,
+            "maximum": 0.2501048770049063,
+            "percentiles5_50_95": [
+              0.21271799028916177,
+              0.221227453686775,
+              0.23092252631162746
+            ]
+          },
+          "nearest_Cl_RNA_heavy_nm": {
+            "mean": 0.41429634253897973,
+            "minimum": 0.28148968326149426,
+            "maximum": 0.7171667621340928,
+            "percentiles5_50_95": [
+              0.3085231725277076,
+              0.4120300582173284,
+              0.5546855186518914
+            ]
+          },
+          "minimum_Na_Cl_nm": {
+            "mean": 0.26303710662234564,
+            "minimum": 0.24226708117711585,
+            "maximum": 0.40252311551888836,
+            "percentiles5_50_95": [
+              0.25314712840832604,
+              0.26257050724125347,
+              0.2738737786698043
+            ]
+          },
+          "Na_within_0_4nm_RNA_count": {
+            "mean": 7.40675,
+            "minimum": 3.0,
+            "maximum": 14.0,
+            "percentiles5_50_95": [
+              4.0,
+              7.0,
+              11.0
+            ]
+          },
+          "Na_within_0_6nm_RNA_count": {
+            "mean": 14.60325,
+            "minimum": 8.0,
+            "maximum": 23.0,
+            "percentiles5_50_95": [
+              11.0,
+              15.0,
+              18.0
+            ]
+          },
+          "Cl_within_0_4nm_RNA_count": {
+            "mean": 0.5395,
+            "minimum": 0.0,
+            "maximum": 3.0,
+            "percentiles5_50_95": [
+              0.0,
+              0.0,
+              2.0
+            ]
+          },
+          "Cl_within_0_6nm_RNA_count": {
+            "mean": 3.643,
+            "minimum": 0.0,
+            "maximum": 10.0,
+            "percentiles5_50_95": [
+              1.0,
+              4.0,
+              7.0
+            ]
+          },
+          "Na_with_Cl_neighbor_0_35nm_count": {
+            "mean": 5.11075,
+            "minimum": 0.0,
+            "maximum": 10.0,
+            "percentiles5_50_95": [
+              3.0,
+              5.0,
+              8.0
+            ]
+          },
+          "Cl_with_Na_neighbor_0_35nm_count": {
+            "mean": 5.236,
+            "minimum": 0.0,
+            "maximum": 10.0,
+            "percentiles5_50_95": [
+              2.0,
+              5.0,
+              8.0
+            ]
+          }
+        },
+        "base_planarity": {
+          "base_01_planarity_rms_nm": {
+            "mean": 0.005072176447108765,
+            "minimum": 0.0009619526168413215,
+            "maximum": 0.01450856817664095,
+            "percentiles5_50_95": [
+              0.0024663038875073853,
+              0.00484097453923645,
+              0.008489802751332159
+            ]
+          },
+          "base_02_planarity_rms_nm": {
+            "mean": 0.00492842116426111,
+            "minimum": 0.0008212900317252772,
+            "maximum": 0.012109132945490583,
+            "percentiles5_50_95": [
+              0.0024473408476422998,
+              0.004713283077617484,
+              0.00815498311565803
+            ]
+          },
+          "base_03_planarity_rms_nm": {
+            "mean": 0.004615106190892538,
+            "minimum": 0.0009662394935819755,
+            "maximum": 0.012738409694911626,
+            "percentiles5_50_95": [
+              0.002207337454755465,
+              0.004417474287577572,
+              0.007738494793015576
+            ]
+          },
+          "base_04_planarity_rms_nm": {
+            "mean": 0.0032292164093467995,
+            "minimum": 8.763479879056904e-05,
+            "maximum": 0.009023774821347053,
+            "percentiles5_50_95": [
+              0.0011332877018529804,
+              0.0030575468870767423,
+              0.005855337352841636
+            ]
+          },
+          "base_05_planarity_rms_nm": {
+            "mean": 0.0034439383755199226,
+            "minimum": 0.00011723910096551371,
+            "maximum": 0.011664856137724378,
+            "percentiles5_50_95": [
+              0.001250403049960009,
+              0.0032721467690214837,
+              0.0062535336056659015
+            ]
+          },
+          "base_06_planarity_rms_nm": {
+            "mean": 0.003617217225224412,
+            "minimum": 0.0001335784580064535,
+            "maximum": 0.01205399862565596,
+            "percentiles5_50_95": [
+              0.001309609265138904,
+              0.003448966699927258,
+              0.006480605390824962
+            ]
+          },
+          "base_07_planarity_rms_nm": {
+            "mean": 0.0033459347817145044,
+            "minimum": 0.0001346341789789026,
+            "maximum": 0.012416221433541957,
+            "percentiles5_50_95": [
+              0.0011839493657837027,
+              0.003199153449360093,
+              0.00614074137292892
+            ]
+          },
+          "base_08_planarity_rms_nm": {
+            "mean": 0.005195670637485055,
+            "minimum": 0.0009175040032970459,
+            "maximum": 0.013150643626013135,
+            "percentiles5_50_95": [
+              0.0025548282931492075,
+              0.004953271794252036,
+              0.008567301479610713
+            ]
+          },
+          "base_09_planarity_rms_nm": {
+            "mean": 0.0049865838286746325,
+            "minimum": 0.0008060468640747892,
+            "maximum": 0.012690288147933314,
+            "percentiles5_50_95": [
+              0.0024907563695798335,
+              0.004831208122558519,
+              0.00801583077142335
+            ]
+          },
+          "base_10_planarity_rms_nm": {
+            "mean": 0.0034663519920808106,
+            "minimum": 0.00013662154046465306,
+            "maximum": 0.009774534853029083,
+            "percentiles5_50_95": [
+              0.001267494387511659,
+              0.0032799700473183577,
+              0.006261315842175726
+            ]
+          },
+          "base_11_planarity_rms_nm": {
+            "mean": 0.0032707323742234605,
+            "minimum": 0.0003432976078159434,
+            "maximum": 0.010427703596599967,
+            "percentiles5_50_95": [
+              0.001252894908643813,
+              0.003101067644988648,
+              0.00585997608027882
+            ]
+          },
+          "base_12_planarity_rms_nm": {
+            "mean": 0.0032185369437118206,
+            "minimum": 0.0001697729233847579,
+            "maximum": 0.010133497163526522,
+            "percentiles5_50_95": [
+              0.0011612623049214884,
+              0.003087539812361299,
+              0.0057608195122180765
+            ]
+          },
+          "maximum_base_planarity_rms_nm": {
+            "mean": 0.007404151531920142,
+            "minimum": 0.004086914353511147,
+            "maximum": 0.01450856817664095,
+            "percentiles5_50_95": [
+              0.005428088669925735,
+              0.007227660293793299,
+              0.010054261135190727
+            ]
+          }
+        }
+      },
+      "all_label_maximum_base_planarity": {
+        "mean": 0.008731569307848349,
+        "minimum": 0.004001728264901559,
+        "maximum": 0.021084598981604846,
+        "percentiles5_50_95": [
+          0.006085664011470716,
+          0.008504947426035272,
+          0.012143927499790931
+        ]
+      },
+      "block_support": {
+        "A": {
+          "all_labels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8
+          ]
+        },
+        "B": {
+          "all_labels": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "reference": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      }
+    }
+  ],
+  "inference": "Partial structural access; initialization-independent sampling not demonstrated. No equilibrium populations, stability difference, kinetics or publication-ready mechanism.",
+  "no_additional_MD_started": true
+}

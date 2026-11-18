@@ -1,0 +1,50 @@
+{
+  "timestep_ps": 0.001,
+  "long_gap_threshold_seconds": 120.0,
+  "networks": {
+    "1": {
+      "first_event_utc": "2026-11-17T00:51:21.031544+00:00",
+      "last_event_utc": "2026-11-17T11:36:12.481263+00:00",
+      "wall_clock_hours": 10.748,
+      "active_hours_excluding_long_gaps": 10.708,
+      "idle_hours_in_long_gaps": 0.04,
+      "long_gap_count": 1,
+      "md_steps_all_replicas": 30800000,
+      "simulated_ns_all_replicas": 30.8,
+      "aggregate_ns_per_day_wall_clock": 68.78,
+      "aggregate_ns_per_day_active": 69.03,
+      "phases": {
+        "preparation": {
+          "md_steps_all_replicas": 2800000,
+          "hours_first_to_last_interval": 0.975
+        },
+        "stationary": {
+          "md_steps_all_replicas": 28000000,
+          "hours_first_to_last_interval": 9.668
+        }
+      }
+    },
+    "2": {
+      "first_event_utc": "2026-11-17T11:36:12.481263+00:00",
+      "last_event_utc": "2026-11-18T01:59:29.586101+00:00",
+      "wall_clock_hours": 14.388,
+      "active_hours_excluding_long_gaps": 10.993,
+      "idle_hours_in_long_gaps": 3.396,
+      "long_gap_count": 7,
+      "md_steps_all_replicas": 30800000,
+      "simulated_ns_all_replicas": 30.8,
+      "aggregate_ns_per_day_wall_clock": 51.38,
+      "aggregate_ns_per_day_active": 67.25,
+      "phases": {
+        "preparation": {
+          "md_steps_all_replicas": 2800000,
+          "hours_first_to_last_interval": 1.029
+        },
+        "stationary": {
+          "md_steps_all_replicas": 28000000,
+          "hours_first_to_last_interval": 13.251
+        }
+      }
+    }
+  }
+}

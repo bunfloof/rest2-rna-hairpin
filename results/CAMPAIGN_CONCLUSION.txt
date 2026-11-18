@@ -1,0 +1,81 @@
+Completed REST2 feasibility campaign — 18 November 2026 UTC
+
+Decision: conclude this fixed simulation campaign. It demonstrated useful access
+to alternative structures, but did not establish sampling independent of the
+starting structure. No additional long simulation is queued. The molecular
+hypothesis remains unresolved; the publication-ready research goal is not met.
+
+Both networks completed 2,000 exchange cycles with 14 resident trajectories each.
+The complete record contains 52,000 exchange attempts, 123,200 saved frames and
+61.6 ns of aggregate dynamics, including preparation. These are aggregate totals,
+not a single 61.6 ns molecular trajectory. Frozen analysis and the separately
+specified periodic-image supplement completed successfully. All frames and both
+histories were retained. Five figures are complete and visually checked.
+
+At the reference model Hamiltonian, each network contributes 4,000 correlated
+saved observations during its fixed 2 ns observation window:
+
+Starting history                Region A       Region B
+All residents from A              3,744              0
+Alternating H_D / H_L             1,144          1,276
+
+A and B are the original, nonexhaustive structural regions. Counts are not
+independent samples or equilibrium populations. The reference Hamiltonian has
+the original core restraint; reference-label observations switch residents and
+must not be treated as a continuous molecular trajectory.
+
+The encouraging result is that two H_D-start residents reached A and contributed
+922 and 222 observations there at the reference Hamiltonian. Across all labels,
+the second network now has 82 sampled A runs spanning at least 10 ps, whereas
+the preceding packing campaign had none. This is an accessibility improvement,
+not a controlled efficiency comparison or a physical transition-rate estimate.
+
+The decisive limitations remain. The A-start network never supplied reference B.
+Its 1,208 auxiliary-label B observations do not repair this: 99.9838% of the
+normalized within-B reference-target weight lies on one saved frame. In the other
+network, reference B observations fall from 1,227 to 49 between the two fixed
+halves, and donor-contact observations fall from 1,385 to zero. No recorded
+A-to-B passage in either network is followed by a saved reference observation in
+its destination B region. Partial late agreement in sugar geometry does not
+establish reciprocal support for the full structural ensemble. Continued
+relaxation and unresolved barriers remain competing explanations.
+
+The periodic-image supplement adds a limitation on the auxiliary exploration.
+RNA heavy atoms approach periodic copies within the 1 nm real-space cutoff in
+332 and 55 fixed-period frames, respectively; minima are 0.572 and 0.698 nm.
+These events occur at auxiliary labels. None of the 8,000 fixed-period reference
+observations has a heavy-atom image separation below 1 nm; their minima are
+1.300 and 1.227 nm. All 123,200 image searches have certified geometric bounds.
+These annotations neither quantify image-interaction energies nor establish
+finite-size independence. They do not explain away the sampling failure, and
+no affected frame was discarded.
+
+The result does not establish equilibrium A:B odds, a methylation effect, a
+site-5/site-6 interaction, folding stability, or a new publishable mechanism.
+It would be premature to run the four chemistry/site endpoints using this
+unresolved sampling protocol. Another long allocation would require a concrete,
+materially different sampling proposal with a bounded access test and a stopping
+rule, addressing usable reference support and the auxiliary-image qualification.
+An unchanged extension or another open-ended parameter screen is not the next step.
+
+Evidence and reproducible outputs
+
+Primary analysis:
+  ../rest2_rna_ions_v1/analysis_actual_v1/analysis.json
+  SHA256 811f2ebde73689850edab846c184614f27acc3a45b8bc4578417bc7fcb45c0d3
+Periodic-image supplement:
+  ../rest2_rna_ions_v1/self_image_actual_v1/analysis.json
+  SHA256 c0b5257f03f16867d43ff9cb9a6bffffe854357138045a3d6c2215186374e4c0
+Compact primary evidence:
+  primary_evidence.json
+Independent scientific assessment:
+  ../paper_audit/rest2_outcome_20261118/ASSESSMENT.txt
+  ../paper_audit/rest2_outcome_20261118/SELF_IMAGE_ADDENDUM.txt
+Decision review:
+  ../strategy/rest2_campaign_decision_20261118/DECISION.txt
+Final figures and provenance:
+  ../rest2_rna_ions_figures_v1/actual_layout_v2/
+
+Only figure layout was corrected after rendering: extra marker headroom and
+colorbar clearance. Scientific figure data and chronology arrays match the
+original exactly; the frozen source and original figures remain preserved.
