@@ -1,0 +1,37 @@
+##### state_OP_NA, CPU: cl /O2 gr0.c #####
+Frames = 8000, group 1 = 22 atoms, group 2 = 43 atoms, categories = 6
+Execution time (s) = 8.318281e-02
+##### state_OP_NA, GPU: nvcc -O2 -arch=sm_86 -fmad=false -o gr gr.cu #####
+Frames = 8000, group 1 = 22 atoms, group 2 = 43 atoms, categories = 6
+GPU setup time (s) = 7.309723e-02
+Execution time (s) = 1.745462e-03
+CPU and GPU pair counts are identical
+CPU counts match the repository's CPU table
+##### window_OP_NA, CPU: cl /O2 gr0.c #####
+Frames = 8000, group 1 = 22 atoms, group 2 = 43 atoms, categories = 8
+Execution time (s) = 8.929038e-02
+##### window_OP_NA, GPU: nvcc -O2 -arch=sm_86 -fmad=false -o gr gr.cu #####
+Frames = 8000, group 1 = 22 atoms, group 2 = 43 atoms, categories = 8
+GPU setup time (s) = 5.869579e-02
+Execution time (s) = 1.598358e-03
+CPU and GPU pair counts are identical
+CPU counts match the repository's CPU table
+##### ladder_OP_NA, CPU: cl /O2 gr0.c #####
+Frames = 112000, group 1 = 22 atoms, group 2 = 43 atoms, categories = 14
+Execution time (s) = 1.209937e+00
+##### ladder_OP_NA, GPU: nvcc -O2 -arch=sm_86 -fmad=false -o gr gr.cu #####
+Frames = 112000, group 1 = 22 atoms, group 2 = 43 atoms, categories = 14
+GPU setup time (s) = 6.528282e-02
+Execution time (s) = 2.020955e-02
+CPU and GPU pair counts are identical
+CPU counts match the repository's CPU table
+##### bench_RNA_IONS, CPU: cl /O2 gr0.c #####
+Frames = 112000, group 1 = 382 atoms, group 2 = 75 atoms, categories = 14
+Execution time (s) = 3.612097e+01
+##### bench_RNA_IONS, GPU: nvcc -O2 -arch=sm_86 -fmad=false -o gr gr.cu #####
+Frames = 112000, group 1 = 382 atoms, group 2 = 75 atoms, categories = 14
+GPU setup time (s) = 8.007240e-02
+Execution time (s) = 3.026063e-01
+CPU and GPU pair counts are identical
+CPU counts match the repository's CPU table
+NVIDIA RTX A1000 Laptop GPU, 596.41

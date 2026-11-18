@@ -1,0 +1,61 @@
+{
+  "file": "state_OP_NA.bin",
+  "units": "nm",
+  "nframe": 8000,
+  "n1": 22,
+  "n2": 43,
+  "ncat": 6,
+  "group1": {
+    "key": "OP",
+    "description": "non-bridging phosphate oxygens",
+    "atoms": [
+      "G2:OP1",
+      "G2:OP2",
+      "A3:OP1",
+      "A3:OP2",
+      "C4:OP1",
+      "C4:OP2",
+      "PSU5:O1P",
+      "PSU5:O2P",
+      "U6:OP1",
+      "U6:OP2",
+      "C7:OP1",
+      "C7:OP2",
+      "G8:OP1",
+      "G8:OP2",
+      "G9:OP1",
+      "G9:OP2",
+      "U10:OP1",
+      "U10:OP2",
+      "C11:OP1",
+      "C11:OP2",
+      "C12:OP1",
+      "C12:OP2"
+    ]
+  },
+  "group2": {
+    "key": "NA",
+    "description": "sodium ions"
+  },
+  "category_scheme": "state",
+  "category_names": [
+    "network 1, loop A",
+    "network 1, loop B",
+    "network 1, neither",
+    "network 2, loop A",
+    "network 2, loop B",
+    "network 2, neither"
+  ],
+  "frames_per_category": [
+    3744,
+    0,
+    256,
+    1144,
+    1276,
+    1580
+  ],
+  "stride": 1,
+  "source": "network_01 and network_02, exchange phase only",
+  "smallest_half_box_height_nm": 1.51391,
+  "mean_box_volume_nm3": 56.6492
+}

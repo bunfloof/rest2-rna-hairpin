@@ -1,0 +1,54 @@
+{
+  "file": "bench_RNA_IONS.bin",
+  "units": "nm",
+  "nframe": 112000,
+  "n1": 382,
+  "n2": 75,
+  "ncat": 14,
+  "group1": {
+    "key": "RNA",
+    "description": "all RNA atoms",
+    "atoms": "382 atoms"
+  },
+  "group2": {
+    "key": "IONS",
+    "description": "all ions"
+  },
+  "category_scheme": "ladder",
+  "category_names": [
+    "lambda 1.000",
+    "lambda 0.951",
+    "lambda 0.903",
+    "lambda 0.859",
+    "lambda 0.816",
+    "lambda 0.776",
+    "lambda 0.737",
+    "lambda 0.701",
+    "lambda 0.666",
+    "lambda 0.633",
+    "lambda 0.602",
+    "lambda 0.572",
+    "lambda 0.544",
+    "lambda 0.517"
+  ],
+  "frames_per_category": [
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000,
+    8000
+  ],
+  "stride": 1,
+  "source": "network_01 and network_02, exchange phase only",
+  "smallest_half_box_height_nm": 1.51354,
+  "mean_box_volume_nm3": 57.6369
+}
